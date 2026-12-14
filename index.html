@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Programa de Servicio Social, Prácticas Profesionales y Homólogos de las Unidades Administrativas de la Fiscalía General de la República: guía del procedimiento y catálogo de carreras.">
+<title>Programa de Servicio Social, Prácticas Profesionales y Homólogos · FGR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#2f4a8a; --navy2:#2c4592; --navy-d:#1f3170; --band:#427ab3; --title:#3b56a8; --mint:#6cc3b5;
+    --teal:#2b8c8c; --teal-50:#f1f8f7; --ink:#4a4f5a; --muted:#6b7280; --line:#e3e6ee; --lead:#b9c3d8;
+    --navy-50:#eef1f9; --red:#ce2029; --pend:#fff4c2; --pend-b:#e5c64a;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0}
+  body{font-family:"Fira Sans",system-ui,sans-serif;color:var(--ink);background:#e9edf4;-webkit-font-smoothing:antialiased}
+  .app{max-width:560px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 40px rgba(31,49,112,.12);display:flex;flex-direction:column}
+  #view{flex:1;display:flex;flex-direction:column}
+  img{display:block;width:100%;height:auto}
+  a{color:var(--navy2)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* imágenes con zonas clicables */
+  .shot{position:relative;margin:0}
+  .hot{position:absolute;display:block;border-radius:10px;transition:background .15s, box-shadow .15s}
+  .hot:hover{background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(43,140,140,.45)}
+  .hot:focus-visible{outline:3px solid var(--teal)}
+  .hot.home,.hot.home:hover{background:none;box-shadow:none;border-radius:0}
+
+  /* encabezado de las páginas de la guía */
+  .band{background:var(--band);color:#fff;font-weight:700;font-size:11.5px;line-height:1.35;padding:7px 3.4% 8px}
+  .g{padding:20px 7.4% 8px;flex:1}
+  .eb{font-family:Montserrat,sans-serif;font-weight:400;color:var(--mint);font-size:15px;margin:0}
+  .g h1{font-family:Montserrat,sans-serif;font-weight:300;color:var(--title);font-size:clamp(30px,8.4vw,42px);line-height:1.08;margin:2px 0 16px;letter-spacing:-.01em}
+  .g h2{font-family:Montserrat,sans-serif;font-weight:400;color:var(--title);font-size:21px;margin:26px 0 10px}
+  .g p{margin:0 0 12px;font-weight:600;font-size:15.5px;line-height:1.45}
+  .g p.reg{font-weight:400}
+  .lead{background:var(--lead);margin:0 -8% 18px;padding:12px 8%;font-weight:600;font-size:15.5px;line-height:1.4;color:#465066}
+
+  /* tarjetas como en las diapositivas */
+  .card{border:1.5px solid var(--line);border-radius:12px;padding:12px 15px 13px;margin-bottom:12px;background:#fff}
+  .card .t{font-family:Montserrat,sans-serif;font-weight:300;color:var(--title);font-size:19px;margin:0 0 4px}
+  .card .b{font-weight:700;font-size:15px;line-height:1.42;margin:0}
+  .card .b.reg{font-weight:500}
+  .card a.b{display:inline}
+  .ncard{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+  .ncard .ck{color:var(--mint);font-size:26px;line-height:1;margin-top:8px;flex-shrink:0}
+  .ncard .in{flex:1;background:var(--navy);color:#fff;border-radius:6px;padding:11px 13px 9px;text-align:center;font-weight:700;font-size:15px;line-height:1.38}
+  .more{display:flex;justify-content:flex-end;margin-top:4px}
+  .more button{font:inherit;font-size:12.5px;font-weight:600;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.75);border-radius:99px;padding:2px 10px;cursor:pointer}
+  .more button:hover{background:rgba(255,255,255,.15)}
+  .det{background:#fff;color:var(--ink);text-align:left;font-weight:500;font-size:14.5px;border-radius:6px;padding:10px 12px;margin-top:8px;line-height:1.45}
+  .lightmore{font:inherit;font-size:13px;font-weight:600;color:var(--navy2);background:var(--navy-50);border:0;border-radius:99px;padding:4px 11px;cursor:pointer;margin-top:6px}
+  .ldet{font-weight:500;font-size:14.5px;line-height:1.45;margin-top:8px;padding:9px 11px;background:var(--teal-50);border-left:3px solid var(--teal);border-radius:0 6px 6px 0}
+
+  /* botones */
+  .btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 16px;border-radius:9px;font-family:Montserrat,sans-serif;font-size:16.5px;font-weight:400;text-decoration:none;cursor:pointer;border:2px solid var(--navy2);margin-top:10px;text-align:left}
+  .btn.solid{background:var(--navy2);color:#fff}
+  .btn.solid:hover{background:var(--navy-d)}
+  .btn.ghost{background:#fff;color:var(--navy2)}
+  .btn.ghost:hover{background:var(--navy-50)}
+  .btn.small{font-size:14.5px;padding:10px 14px}
+  .navrow{padding:8px 7.4% 24px}
+  .pgn{text-align:center;font-size:12.5px;color:var(--muted);margin:12px 0 0}
+  .pgn a{color:var(--muted)}
+
+  /* pasos numerados */
+  .steps{list-style:none;margin:0 0 14px;padding:0}
+  .steps li{display:flex;gap:12px;margin-bottom:12px}
+  .steps .n{width:34px;height:34px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-size:16px;flex-shrink:0}
+  .steps .tx{font-weight:700;font-size:15px;line-height:1.4;padding-top:5px}
+  .steps a.tx{color:var(--ink);text-decoration:none}
+  .steps a.tx:hover{color:var(--navy2)}
+  .steps .go{display:block;font-weight:500;font-size:13px;color:var(--teal);margin-top:2px}
+  .route .n{box-shadow:0 0 0 5px var(--navy-50)}
+  .bullets{margin:0 0 14px;padding-left:20px}
+  .bullets li{font-weight:600;font-size:15px;line-height:1.42;margin-bottom:7px}
+
+  /* recuadros */
+  .box{border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.45}
+  .box b.h{display:block;font-family:Montserrat,sans-serif;font-weight:500;font-size:15.5px;margin-bottom:4px}
+  .box.info{background:var(--navy-50);color:#34406a}
+  .box.warn{background:#fdecec;color:#7a1f23;border:1.5px solid #f3b8bb}
+  .box.ok{background:#e9f6f1;color:#1d5b4a;border:1.5px solid #b5e0d2}
+  .box.note{background:#f4f5f8;color:var(--ink);font-size:13.5px}
+  .pend{display:inline-block;background:var(--pend);border:1px dashed var(--pend-b);color:#6b5510;border-radius:6px;padding:1px 7px;font-size:12.5px;font-weight:600}
+
+  /* zona de herramientas (marcadores punteados de la plantilla) */
+  .tool{border:3px dashed var(--teal);border-radius:14px;background:var(--teal-50);padding:14px;margin:4px 0 16px}
+  .tool h3{font-family:Montserrat,sans-serif;font-weight:500;color:var(--teal);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+  .q{margin-bottom:14px}
+  .q .ql{font-weight:700;font-size:15px;margin-bottom:7px}
+  .opts{display:flex;flex-wrap:wrap;gap:7px}
+  .opt{font:inherit;font-size:14px;font-weight:500;border:1.5px solid #cfe3e0;background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+  .opt:hover{border-color:var(--navy2)}
+  .opt.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
+  label.f{display:block;font-weight:600;font-size:13.5px;margin:0 0 10px}
+  label.f span.h{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+  .f input,.f select{display:block;width:100%;margin-top:4px;font:inherit;font-size:15.5px;font-weight:400;padding:9px 11px;border:1.5px solid #cfe3e0;border-radius:8px;background:#fff;color:var(--ink)}
+  .f input:focus,.f select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(43,140,140,.15)}
+  .f input.bad{border-color:var(--red)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .privacy{font-size:12.5px;color:var(--muted);margin:0 0 12px;display:flex;gap:6px}
+  .out{background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+  .out .row{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .out .row:last-child{border-bottom:0}
+  .out .k{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+  .out .v{font-size:14px;white-space:pre-wrap;word-break:break-word;font-weight:500}
+  .ph{background:#fff1b8;border-radius:3px;padding:0 2px}
+  .copy{font:inherit;font-size:12px;font-weight:600;color:var(--navy2);background:var(--navy-50);border:0;border-radius:99px;padding:3px 10px;cursor:pointer;text-transform:none;letter-spacing:0}
+  .copy.done{background:#e9f6f1;color:#1d5b4a}
+
+  /* lista de documentos */
+  .prog{height:10px;background:#dfe9e7;border-radius:99px;overflow:hidden;margin:4px 0 6px}
+  .prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .25s}
+  .progt{font-size:13px;font-weight:600;color:var(--teal);margin-bottom:10px}
+  .doc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .doc label{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:15px;cursor:pointer}
+  .doc input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--teal);flex-shrink:0}
+  .doc.on label{color:var(--teal)}
+
+  /* carrusel */
+  .car{margin:10px 0 4px}
+  .car .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;border-radius:12px}
+  .car .track::-webkit-scrollbar{display:none}
+  .car figure{flex:0 0 78%;scroll-snap-align:center;margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .car figure img{aspect-ratio:720/1000;object-fit:cover;object-position:top}
+  .car.wide figure{flex-basis:94%}
+  .car.wide figure img{aspect-ratio:auto;object-fit:contain}
+  .num{flex-shrink:0;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;margin-right:4px;vertical-align:1px}
+  .car figcaption{font-size:13.5px;font-weight:600;padding:9px 11px;line-height:1.4}
+  .car figcaption b{color:var(--red)}
+  .car .ctr{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px}
+  .car .ctr button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--navy2);background:#fff;color:var(--navy2);font-size:18px;cursor:pointer}
+  .car .dots{display:flex;gap:6px}
+  .car .dots i{width:8px;height:8px;border-radius:50%;background:#cfd6e4}
+  .car .dots i.on{background:var(--navy2)}
+  .cap{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+
+  /* resultados del verificador */
+  .res-ok,.res-no,.res-q{border-radius:12px;padding:14px;margin-top:4px;font-size:15px;line-height:1.45}
+  .res-ok{background:#e9f6f1;border:1.5px solid #9ed6c4;color:#1d5b4a}
+  .res-no{background:#fdecec;border:1.5px solid #f3b8bb;color:#7a1f23}
+  .res-q{background:#fff8dd;border:1.5px solid #f0d77a;color:#6b5510}
+  .res-ok h4,.res-no h4,.res-q h4{font-family:Montserrat,sans-serif;font-weight:500;font-size:18px;margin:0 0 6px}
+
+  /* preguntas frecuentes */
+  .search{position:relative}
+  .search input{width:100%;font:inherit;font-size:16px;padding:12px 40px 12px 42px;border:1.5px solid #cfe3e0;border-radius:10px;background:#fff;color:var(--ink);outline:none}
+  .search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(43,140,140,.15)}
+  .search input::-webkit-search-cancel-button{display:none}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--teal)}
+  .search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer;padding:4px 10px}
+  .faq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-top:8px}
+  .faq .fq{font-weight:700;color:var(--navy2);font-size:15px;margin-bottom:5px}
+  .faq .fa{font-size:14.5px;line-height:1.45;font-weight:500}
+  .faq .fl{display:inline-block;margin-top:7px;font-size:13px;font-weight:600;color:var(--teal);text-decoration:none}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .chip{font:inherit;font-size:13px;border:1.5px solid #cfe3e0;background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
+  .chip:hover{border-color:var(--navy2);color:var(--navy2)}
+  .chip.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
+  mark{background:#fff1b8;color:inherit;border-radius:3px}
+
+  /* catálogo */
+  .zone{margin:0 7.4% 34px;border:4px dashed var(--teal);border-radius:16px;background:var(--teal-50);padding:16px 14px 14px;flex:1;min-height:320px}
+  .count{font-size:13px;color:var(--muted);margin:14px 2px 6px}
+  .sec-t{font-family:Montserrat,sans-serif;font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:16px 2px 6px}
+  .res{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px}
+  .res:hover,.res:focus-visible{border-color:var(--navy2);box-shadow:0 3px 12px rgba(44,69,146,.12);outline:none}
+  .res .nm{font-weight:600;font-size:16px;color:var(--navy2);display:flex;justify-content:space-between;gap:8px}
+  .res .nm .ar{color:var(--teal);font-weight:400}
+  .res .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .res .snip{font-size:13.5px;margin-top:7px;padding-left:9px;border-left:3px solid var(--teal)}
+  .lv{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:99px;vertical-align:1px}
+  .lv.S{background:var(--navy-50);color:var(--navy2)}
+  .lv.M{background:#fbf3e2;color:#8a6a1d}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:15px}
+  .hint{text-align:center;color:var(--muted);font-size:14px;margin:18px 6px 4px}
+  .lst{list-style:none;margin:0;padding:0}
+  .lst li a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 6px;border-bottom:1px solid #d9ebe8;text-decoration:none;color:var(--ink);font-size:15.5px}
+  .lst li:last-child a{border-bottom:0}
+  .lst li a:hover{color:var(--navy2);background:#fff}
+  .lst .r{display:flex;gap:6px;align-items:center;color:var(--teal);flex-shrink:0}
+  .lst-h{font-family:Montserrat,sans-serif;font-weight:400;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:14px 6px 2px}
+  .lst-h:first-child{margin-top:2px}
+  .letters{display:flex;flex-wrap:wrap;gap:2px;margin:10px 0 4px;position:sticky;top:0;background:var(--teal-50);padding:6px 0;z-index:2}
+  .letters a,.letters span{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;font-size:13.5px;font-weight:600;text-decoration:none}
+  .letters a{color:var(--navy2)} .letters a:hover{background:#fff}
+  .letters span{color:#c3cbd3}
+  .az h3{font-family:Montserrat,sans-serif;font-weight:300;font-size:26px;color:var(--navy2);margin:14px 6px 0;scroll-margin-top:50px}
+  .area-h{padding:18px 7.4% 16px}
+  .area-h .eb2{font-family:Montserrat,sans-serif;font-weight:300;color:var(--teal);font-size:15px;margin:0}
+  .area-h h1{font-family:Montserrat,sans-serif;font-weight:300;color:var(--navy2);font-size:clamp(30px,8vw,40px);line-height:1.1;margin:2px 0 10px}
+  .area-h p{font-weight:700;margin:0;font-size:15.5px}
+  .area-h .back{font-size:13px;color:var(--teal);text-decoration:none}
+  .also{margin:18px 7.4% 0;font-weight:700;font-size:15px}
+  .also a{color:var(--navy2);font-weight:500}
+
+  .fade{animation:fd .25s ease both}
+  @keyframes fd{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.fade{animation:none}}
+  .paper{background:#fff;border:1px solid #d9dde6;box-shadow:0 2px 10px rgba(0,0,0,.06);border-radius:4px;padding:16px 16px 14px;font-size:13px;line-height:1.5;color:#333;margin:8px 0 10px;font-weight:400}
+  .paper p{font-size:13px!important;font-weight:400!important;margin:0 0 8px!important}
+  .paper .mem{border:2px dashed #c9cfdb;border-radius:6px;text-align:center;color:#7a8499;padding:8px;margin-bottom:10px;font-weight:600}
+  .paper .r{text-align:right}
+  .paper .c{text-align:center;font-weight:700!important}
+  .paper .sig{display:flex;justify-content:space-around;align-items:flex-end;margin-top:12px;gap:10px}
+  .paper .sig div{text-align:center;font-size:12px;color:#555}
+  .paper .sig .ln{font-family:"Brush Script MT",cursive;font-size:22px;color:#1f3f8f;border-bottom:1px solid #555;padding:0 14px}
+  .paper .sello{width:70px;height:70px;border:2px solid #7d8db5;border-radius:50%;display:grid;place-items:center;color:#7d8db5;font-size:10px;font-weight:700;transform:rotate(-12deg)}
+  .ph2{background:#fff1b8;border-radius:3px;padding:0 2px}
+  .legend{list-style:none;padding:0;margin:6px 0 12px}
+  .legend li{font-size:14px;font-weight:500;line-height:1.4;margin-bottom:7px;display:flex;gap:6px}
+  .mail{background:#fff;border:1px solid #d9dde6;border-radius:10px;overflow:hidden;margin:8px 0 14px;font-size:13.5px}
+  .mail .mh{background:#f4f6fa;padding:9px 12px;border-bottom:1px solid #e3e6ee;font-size:12.5px;color:#555;line-height:1.5}
+  .mail .mh b{color:#333}
+  .mail .mb{padding:11px 12px;line-height:1.5;font-weight:400}
+  .mail .mb p{font-size:13.5px!important;font-weight:400!important;margin:0 0 8px!important}
+  .mail .att{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 11px}
+  .mail .att span{font-size:12px;border:1px solid #e3e6ee;border-radius:6px;padding:3px 8px;background:#fafbfd}
+  .mail .tag{display:block;font-size:11.5px;color:#8a6a1d;background:#fbf3e2;padding:4px 12px}
+  .expd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+  .eg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .eg .et{font-size:12.5px;font-weight:700;line-height:1.3;margin-bottom:6px;display:flex;gap:4px;align-items:flex-start}
+  .eg .ep{display:flex;gap:4px;flex-wrap:wrap}
+  .eg .ep img{width:calc(33% - 3px);border:1px solid #d9dde6;border-radius:3px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f3170;color:#fff;font-size:14px;padding:9px 16px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="view"></div>
+  <footer id="pie"><img src="img/guia/pie.webp" width="1080" height="150" alt="© Fiscalía General de la República · Oficialía Mayor · Unidad Especializada de Recursos Humanos. Calle Pedro Moreno, número 109, Colonia Guerrero, Demarcación Territorial Cuauhtémoc, Código Postal 06300, Ciudad de México. Tel. (55) 5346-0000 Ext. 505328 / fgr.org.mx"></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   DATOS GENERALES (edite aquí si cambia algún dato)
+   ===================================================================== */
+const MAIL_CDMX = "serviciosocial@fgr.org.mx";
+const MAIL_EST  = "serviciosocial.fifes@fgr.org.mx";
+const TEL_PROG  = "55 5346 0000, Ext. 501487 o 505303";
+const OM_URL    = "https://www.fgr.org.mx/swb/FGR/OM";
+const ANUIES_URL= "https://www.anuies.mx/instituciones-asociadas/";
+const IMSSB_URL = "https://registro.imssbienestar.gob.mx";
+const IMSS_VIG_URL = "https://serviciosdigitales.imss.gob.mx/gestionAsegurados-web-externo/vigencia";
+const CURP_URL = "https://www.gob.mx/curp/";
+const TRANSPORTE = "Metrobús Hamburgo (Línea 1) y Metro Insurgentes (Línea 1). El inmueble se ubica detrás de Plaza Reforma 222.";
+const MAP_ATENCION = "https://www.google.com/maps/search/?api=1&query=Av.+Insurgentes+Centro+16,+Ju%C3%A1rez,+Cuauht%C3%A9moc,+06600+Ciudad+de+M%C3%A9xico";
+const MAP_OFICIAL  = "https://www.google.com/maps/search/?api=1&query=Calle+Pedro+Moreno+109,+Guerrero,+Cuauht%C3%A9moc,+06300+Ciudad+de+M%C3%A9xico";
+const DOM_ATENCION = "Av. Insurgentes Centro 16, Col. Juárez, Alcaldía Cuauhtémoc, C.P. 06600, Ciudad de México";
+const DOM_OFICIAL  = "Calle Pedro Moreno, número 109, Colonia Guerrero, Demarcación Territorial Cuauhtémoc, Código Postal 06300, Ciudad de México";
+const PEND = t => `<span class="pend">Por confirmar${t?": "+t:""}</span>`;
+const BREAD = "Fiscalía General de la República › Oficialía Mayor › Unidad Especializada de Recursos Humanos › Programa de Servicio Social, Prácticas Profesionales y Homólogos";
+
+/* ===== Datos del Catálogo 2027 ===== */
+const DATA = {"prog": "Programa de Servicio Social, Prácticas Profesionales y Homólogos de las Unidades Administrativas de la Fiscalía General de la República", "groups": [{"lv": "S", "a": "adm", "names": ["Actuaría"], "acts": ["Analizar, interpretar y clasificar información estadística o financiera.", "Efectuar cálculos y estimaciones financieras.", "Desarrollar e implementar estrategias financieras a través del análisis de la información.", "Diseñar estrategias de administración de riesgos.", "Realizar proyecciones de gastos futuros.", "Elaborar conciliaciones bancarias.", "Capturar información bancaria y fiscal.", "Elaborar, manejar u optimizar métodos y técnicas estadísticas, estocásticos y de probabilidad.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Administración", "Administración de Empresas", "Administración Industrial", "Administración de Negocios Internacionales"], "acts": ["Apoyar en la gestión de recursos humanos, financieros y materiales.", "Apoyar en la elaboración de manuales de organización.", "Analizar procedimientos, procesos y perfiles de puesto.", "Analizar sistemas de información financiera.", "Apoyar en la elaboración de nómina.", "Apoyar en la auditoría de sistemas de gestión.", "Apoyar en el diseño e implementación de modelos de mejora continua.", "Apoyar en la elaboración de Detección de Necesidades.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "for", "names": ["Antropología"], "acts": ["Proponer estrategias de trabajo para llevar a cabo científicamente la recuperación de los restos, a través de la planificación, prospección, búsqueda, recuperación, levantamiento, análisis e identificación humana.", "Apoyar en el trabajo del área a través de entrevistas Antemortem (cuestionario destinado a personas con familiares desaparecidos) que sirvan como base para llevar a cabo la confronta que permita la futura identificación.", "Redactar reportes y expedientes.", "Coadyuvar en las diferentes etapas de investigación de los contextos forenses.", "Auxiliar en la interpretación de resultados.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "for", "names": ["Antropología Física"], "acts": ["Proponer estrategias de trabajo para llevar a cabo científicamente la recuperación de los restos, a través de la planificación, prospección, búsqueda, recuperación, levantamiento, análisis e identificación humana.", "Diseñar y aplicar técnicas e instrumentos necesarios para la recuperación de evidencia humana.", "Coadyuvar en las diferentes etapas de investigación de los contextos forenses.", "Auxiliar en la interpretación de resultados.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "for", "names": ["Antropología Social"], "acts": ["Apoyar en el trabajo del área a través de entrevistas Antemortem (cuestionario destinado a personas con familiares desaparecidos) que sirvan como base para llevar a cabo la confronta que permita la futura identificación.", "Redactar reportes y expedientes.", "Coadyuvar en las diferentes etapas de investigación de los contextos forenses.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Archivonomía"], "acts": ["Implementar, desarrollar, innovar y evaluar sistemas archivísticos.", "Apoyar en la elaboración de programas de administración y organización de documentos.", "Apoyar en la conservación y preservación de documentos.", "Diseñar programas que permitan sistematizar la consulta de documentos de manera simple.", "Apoyar en el manejo de la información, acorde a las políticas nacionales e internacionales.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "for", "names": ["Arqueología"], "acts": ["Proponer estrategias de trabajo para llevar a cabo científicamente la recuperación de los restos, a través de la planificación, prospección, búsqueda, recuperación, levantamiento, análisis e identificación humana.", "Aplicar técnicas de reconstrucción y/o aproximación facial.", "Coadyuvar en las diferentes etapas de investigación de los contextos forenses.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Arquitectura"], "acts": ["Apoyar en la elaboración de propuestas de anteproyectos arquitectónicos.", "Capturar planos arquitectónicos, estructurales y de instalaciones.", "Preparar y presentar reportes de obra.", "Revisar e integrar presupuestos de obra.", "Elaborar números generadores para cuantificación de obras.", "Apoyar en la atención de adecuaciones en inmuebles.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Biblioteconomía"], "acts": ["Apoyar en la elaboración de estrategias para el manejo de información.", "Apoyar en la elaboración y organización de material documental.", "Implementar proyectos de conservación documental.", "Apoyar en la elaboración de programas de administración y organización de documentos.", "Coadyuvar en el diseño y desarrollo de programas para el manejo de colecciones documentales.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "for", "names": ["Biología", "Bioquímica"], "acts": ["Apoyar en la preparación de soluciones de trabajo de laboratorio (ensayos).", "Apoyar en la extracción y análisis de muestras.", "Apoyar en la codificación y control de reactivos y suministros.", "Apoyar en la verificación y reporte de presión de gases especiales.", "Apoyar en los procedimientos, técnicas e interpretación de las determinaciones químicas, microbiológicas y genéticas.", "Apoyar en la realización y supervisión de procedimientos y técnicas para la determinación de fármacos o tóxicos en muestras de cualquier material forense.", "Verificar el funcionamiento del equipo instrumental (balanzas, infrarrojos, cromatógrafos de gases, entre otros).", "Apoyar en la limpieza de equipos e instrumentos de laboratorio.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "for", "names": ["Ciencia Forense", "Criminalística", "Criminología", "Criminalística y Criminología"], "acts": ["Apoyar en la elaboración de estudios criminológicos.", "Apoyar en el diseño de tablas comparativas para obtener resultados estadísticos y de seguimiento a diversos delitos.", "Apoyar en la investigación, recolección y análisis de información de diversos delitos.", "Apoyar en la elaboración de protocolos de análisis.", "Apoyar en la elaboración y presentación de informes de actividades y resultados de las investigaciones.", "Apoyar en la elaboración de perfiles criminales.", "Apoyar en la elaboración de dictámenes criminológicos.", "Apoyar en proyectos de mejora para la prevención del delito.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Ciencias Políticas y Administración Pública"], "acts": ["Apoyar en la revisión de políticas públicas.", "Proponer y gestionar modelos organizacionales.", "Apoyar en el análisis de acuerdos, convenios y reglamentos.", "Apoyar en el seguimiento y evaluación de proyectos.", "Apoyar en la elaboración de carpetas e informes estadísticos.", "Analizar cambios dentro del contexto político y social con el fin de sustentar la toma de decisiones.", "Apoyar en la elaboración de propuestas o mecanismos que promuevan una mejora en la participación, equidad y rendición de cuentas.", "Apoyar en los procesos administrativos.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "sal", "names": ["Cirujano Dentista", "Estomatología", "Odontología"], "acts": ["Apoyar en la coordinación de citas y recepción de los pacientes en el consultorio dental, así como en la limpieza, envoltura y esterilización del instrumental utilizado.", "Realizar el historial clínico a fin de conocer el estado de salud del paciente al momento de la consulta y estar en posibilidad de realizar un diagnóstico y tratamiento adecuado.", "Apoyar en el seguimiento de la rehabilitación adecuada de los problemas odontológicos.", "Apoyar en la operación dental, utilizando las diferentes técnicas de cavidades y obturación, además de emplear los medios auxiliares de diagnóstico (radiografía dental), con la finalidad de brindar una adecuada atención al paciente.", "Realizar tratamientos de Exodoncia supervisados por el Odontólogo encargado.", "Apoyar en la elaboración de programas estomatológicos de promoción de la salud y tratamiento para las enfermedades bucales de mayor prevalencia.", "Realizar un trabajo de investigación durante la prestación del servicio, enfocado a la sensibilización de los pacientes para promover la salud dental.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "tec", "names": ["Computación", "Sistemas Computacionales"], "acts": ["Apoyar en el mantenimiento preventivo y correctivo de hardware.", "Apoyar en el desarrollo, administración, instalación y mantenimiento de software.", "Apoyar en el desarrollo de aplicaciones tecnológicas a partir de la identificación de necesidades.", "Apoyar en la programación y administración de bases de datos.", "Apoyar en la administración de redes y sistemas de información.", "Apoyar en la administración de servidores.", "Capturar datos y elaborar informes estadísticos.", "Análisis y diseño de sistemas administrativos y computacionales.", "Apoyar en la revisión, diseño, soporte e instalación de redes informáticas (alámbricas e inalámbricas).", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Contaduría", "Contaduría Pública", "Contaduría y Finanzas"], "acts": ["Apoyar en la codificación de registros contables.", "Auxiliar en la elaboración de conciliaciones bancarias.", "Elaborar y revisar reportes contables.", "Apoyar en la revisión de la normatividad presupuestal vigente.", "Auxiliar en la obtención de datos contables.", "Apoyar en la consulta y planeación financiera, administrativa y legal.", "Auxiliar en la administración e identificación de riesgos financieros.", "Generar y analizar información financiera cuantitativa y cualitativa.", "Apoyar en la formulación de estados financieros.", "Apoyar en el análisis, interpretación y fundamentación en la aplicación de leyes tributarias.", "Capturar datos contables (pólizas).", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "com", "names": ["Comunicación", "Ciencias de la Comunicación", "Comunicación y periodismo"], "acts": ["Capturar y analizar diversa información periodística.", "Apoyar en la elaboración de contenido informativo (boletines de prensa, notas periodísticas).", "Editar y crear contenido de calidad en diversos formatos (texto, videos, digital) para ser difundido en diversas plataformas, tales como páginas web, redes sociales, entre otras.", "Redactar síntesis de periódicos.", "Monitorear noticias matutinas, vespertinas y de fin de semana.", "Desarrollar estrategias de comunicación.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "com", "names": ["Diseño Gráfico", "Diseño, Animación y Arte Digital", "Diseño Digital y Animación"], "acts": ["Diseñar materiales de comunicación impresos y/o digitales (carteles, flyers, videos, entre otros) para su difusión.", "Proponer diseños electrónicos para la difusión de las actividades de las áreas que lo requieran.", "Auxiliar en el manejo de recursos análogos, digitales y de nueva creación.", "Auxiliar en el análisis de alternativas de desarrollo y aplicación de herramientas digitales o de nueva creación.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Derecho"], "acts": ["Apoyar en los procesos y procedimientos de las diversas áreas en materia jurídica.", "Recopilar y sistematizar disposiciones y jurisprudencias.", "Apoyar en la recepción de denuncias o querellas cuando sean cometidos por agentes que violen el derecho sustantivo.", "Asistir en la recepción de quejas y denuncias en contra de servidores públicos de la Institución.", "Auxiliar en las diversas actividades de las mesas de investigación de los diversos delitos e iniciar los procedimientos administrativos, relacionados con las responsabilidades administrativas de los servidores públicos.", "Elaborar contratos, convenios o cualquier otro acto jurídico similar.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Etnohistoria"], "acts": ["Apoyar en el trabajo del área a través de entrevistas.", "Apoyar en el trabajo archivístico.", "Integrar, clasificar y mantener el acervo documental adquirido.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Economía"], "acts": ["Apoyar en la programación del presupuesto y finanzas públicas.", "Apoyar en el diseño de programas comparativos presupuestales.", "Apoyar en los estudios de mercado para la adquisición de bienes y/o servicios.", "Registrar y analizar datos financieros, para la elaboración de reportes.", "Elaborar y evaluar presupuestos.", "Auxiliar en la identificación de variables económicas.", "Auxiliar en el archivo y resguardo de documentos financieros.", "Apoyar en la formulación de políticas públicas.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "tec", "names": ["Informática", "Informática Administrativa"], "acts": ["Apoyar en el mantenimiento preventivo y correctivo de hardware.", "Apoyar en el desarrollo, administración, instalación y mantenimiento de software.", "Apoyar en la programación y administración de bases de datos.", "Capturar datos y elaborar informes estadísticos.", "Análisis y diseño de sistemas administrativos y computacionales.", "Apoyar en la gestión de sistemas de información administrativa.", "Apoyar en la revisión, diseño, soporte, instalación y evaluación de redes informáticas (alámbricas e inalámbricas).", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Etnología"], "acts": ["Asesorar proyectos de educación intercultural, salud comunitaria, desarrollo rural o conservación biocultural.", "Investigar colecciones etnográficas, diseñar exposiciones y catalogar objetos materiales y simbólicos.", "Redactar reportes y expedientes.", "Revisar acervos históricos, códices, expedientes y textos antiguos para rastrear la evolución de un grupo cultural.", "Contrastar costumbres, sistemas económicos, religiosos o políticos entre distintas sociedades para hallar similitudes, diferencias y patrones históricos.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Historia"], "acts": ["Apoyar en las propuestas metodológicas para el análisis de entrevistas.", "Integrar, clasificar y conservar el acervo documental.", "Apoyar en el trabajo archivístico.", "Capturar información relevante en las bases de datos para difundirlas en las fuentes públicas.", "Apoyo en la elaboración cronológica de temas asociados a grupos de delincuencia/agrupaciones criminales.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "com", "names": ["Idiomas"], "acts": ["Traducir textos diversos para su uso en la Procuración de Justicia.", "Apoyar en los eventos que se requieran intérpretes.", "Actualizar la terminología ya existente.", "Trabajar traducciones generales, académicas, literarias, técnicas o audiovisuales.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Ingeniería Biónica"], "acts": ["Analizar con énfasis bioético la estructura, funciones, alteraciones e interrelación con el medio de los sistemas biológicos a partir de las bases interdisciplinarias entre las áreas médico biológicas y las de desarrollo tecnológico.", "Identificar variables durante el análisis de los sistemas biológicos, medirlas y caracterizarlas para obtener curvas de respuesta que lleven al diseño de modelos matemáticos.", "Hacer uso de las analogías dinámicas para transformar los modelos matemáticos producto de la biógnosis de las variables biológicas en modelos de ingeniería susceptibles de control y simulación.", "Aplicar las herramientas de diseño, simulación y análisis a la construcción de biomiméticos mediante tecnologías avanzadas de manufactura.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Ingeniería en Aeronáutica"], "acts": ["Apoyar en el mantenimiento a dispositivos, máquinas y equipos de las aeronaves.", "Apoyar en la instalación de componentes de los motores.", "Auxiliar en la administración de actividades de mantenimiento, reparación y modificación de aeronaves.", "Revisar y actualizar lo dispuesto en las normas nacionales e internacionales para su cumplimiento.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Ingeniería Civil"], "acts": ["Apoyar en la organización y realización de planos arquitectónicos, estructurales y de instalaciones.", "Evaluar la ubicación de la construcción.", "Elaborar números generadores para la cuantificación de obras.", "Apoyar en el diseño y mantenimiento de obras institucionales.", "Apoyar en la planificación, ejecución, supervisión y control de procesos de construcción y mantenimiento.", "Apoyar en la estimación de los costos de construcción.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Ingeniería en Control y Automatización"], "acts": ["Auxiliar en el mantenimiento preventivo y correctivo de equipos, dispositivos y sistemas de control.", "Coadyuvar a la verificación del correcto funcionamiento de equipos, dispositivos y sistemas de control.", "Apoyar en la revisión de lineamientos de calidad, normatividad y seguridad.", "Apoyar en la implementación de sistemas de control para la automatización de procesos.", "Auxiliar en la interpretación de planos mecánicos, eléctricos y electrónicos.", "Coadyuvar en el diseño, actualización e instalación de las bases de datos.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Ingeniería Eléctrica"], "acts": ["Apoyar en el mantenimiento preventivo y correctivo de equipo de instalaciones eléctricas.", "Apoyar en la planeación, diseño, evaluación, comparación y selección para la integración de los sistemas internos eléctricos y electrónicos.", "Participar en programas de mejora continua, aplicando normas de calidad.", "Redactar informes y recopilar datos sobre proyectos y estudios.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "for", "names": ["Ingeniería Farmacéutica"], "acts": ["Apoyar en la preparación de soluciones de trabajo de laboratorio (ensayos).", "Apoyar en la codificación y control de reactivos y suministros.", "Apoyar en la verificación y reporte de presión de gases especiales.", "Apoyar en la preparación de soluciones para respectivos ensayos.", "Apoyar en la producción y recuperación de productos biológicos durante los procesos de purificación.", "Verificar el funcionamiento del equipo instrumental (balanzas, infrarrojos, cromatógrafos de gases, entre otros).", "Apoyar en la limpieza de equipos e instrumentos de laboratorio.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Ingeniería Industrial", "Ingeniería Industrial y de Sistemas"], "acts": ["Auxiliar en los sistemas de protección civil.", "Apoyar en el programa de adquisición y control vehicular.", "Apoyar en el análisis, diseño y planificación de procesos.", "Auxiliar en la supervisión de la utilización correcta de materiales y equipos.", "Apoyar en el diseño y supervisión de programas y proyectos.", "Apoyar en la realización de estudios de investigación y elaboración de diagnósticos.", "Colaborar en la detección de brechas por ejes rectores.", "Generar propuestas relacionadas con la implementación de sistemas.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Ingeniería Mecánica"], "acts": ["Auxiliar en el mantenimiento preventivo y correctivo de los equipos, maquinarias e instalaciones del parque vehicular.", "Apoyar en dirigir, cautelar, organizar y controlar los servicios de reparación y mantenimiento del parque vehicular.", "Analizar los materiales, costos y duración de ejecución de los equipos utilizados.", "Evaluar las operaciones de manufactura y mantenimiento de maquinaria.", "Apoyar en la investigación y ejecución de proyectos de los sistemas mecánicos.", "Coadyuvar en el control y registro del parque vehicular.", "Colaborar en la mejora de procesos.", "Capturar y actualizar información en la base de datos.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "tec", "names": ["Ingeniería de Software y Redes"], "acts": ["Apoyar en la codificación de páginas HTML; que permitirán enviar información al servidor.", "Apoyar en generar contenido dinámico para páginas web en formato de páginas HTML.", "Colaborar en el seguimiento a las sesiones de los usuarios que acceden a una aplicación web, mediante programas que se almacenan en el navegador del usuario (cookies).", "Coadyuvar en establecer conexiones seguras SSL entre el usuario y el servidor, así como autorizar y restringir el acceso a los sitios web.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "tec", "names": ["Ingeniería en Tecnologías de la Información y Comunicaciones"], "acts": ["Apoyar en el análisis de sistemas (casos de uso, diagramas de secuencia y colaboración, diagramas de actividad, entre otros).", "Diseñar e implementar redes de cómputo y realizar pruebas de su funcionamiento dentro de la Institución.", "Proponer procesos automatizados administrativos para su implementación.", "Diseñar y desarrollar sistemas de bases de datos.", "Apoyar en la integración de las diferentes arquitecturas del hardware.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Matemáticas", "Matemáticas aplicadas"], "acts": ["Analizar bases de datos e interpretar y clasificar información estadística.", "Apoyar en el diseño de instrumentos financieros.", "Crear gráficos, tablas y resúmenes numéricos que apoyen a la interpretación de resultados.", "Capturar información bancaria y fiscal.", "Elaborar conciliaciones bancarias.", "Realizar estudios de probabilidad y estadística aplicada para identificar patrones de comportamiento.", "Apoyar en la elaboración de reportes.", "Apoyar en la elaboración de macros.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Mecatrónica"], "acts": ["Apoyar en el mantenimiento de sistemas automatizados.", "Instalar y mantener equipos mecánicos y eléctricos.", "Diseño y desarrollo de sistemas electrónicos.", "Apoyar en la programación de dispositivos electrónicos.", "Apoyar en el análisis y síntesis de mecanismos eléctricos.", "Coadyuvar en los proyectos y procesos para la mejora de los equipos mecánicos.", "Proponer soluciones a problemáticas utilizando procesos mecánicos, electrónicos e informáticos.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "sal", "names": ["Medicina Veterinaria y Zootecnia"], "acts": ["Apoyar en la implementación y seguimiento de los programas de medicina preventiva, higiene veterinaria y nutrición animal establecidos por el área médica.", "Colaborar en la aplicación de tratamientos, curaciones, alimentación y entrenamiento de los perros detectores, así como en intervenciones quirúrgicas programadas que se realizan dentro de la unidad canina.", "Desempeñar periódicamente la exploración clínica de los semovientes existentes en el centro de adiestramiento canino.", "Apoyar en el diseño de estrategias de medicina, salud y bienestar animal.", "Apoyar en la capacitación veterinaria al personal de la Unidad Canina.", "Apoyar en la realización de profilaxis dental en los semovientes de la unidad canina.", "Apoyar en el establecimiento de diagnósticos y tratamientos adecuados, encaminados a la rehabilitación, al mantenimiento de la salud animal y a la determinación de las actividades de prevención de enfermedades.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "com", "names": ["Mercadotecnia", "Mercadotecnia y Publicidad en Entornos Digitales"], "acts": ["Apoyar en el diseño de productos o servicios utilizando plataformas digitales y tecnologías de internet.", "Apoyar en la creación y difusión de mensajes para atraer a los consumidores.", "Crear estrategias innovadoras en entornos digitales.", "Identificar oportunidades, al generar, analizar e interpretar investigaciones de mercado.", "Formular, proponer y evaluar procesos innovadores en mercadotecnia.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "adm", "names": ["Negocios Digitales"], "acts": ["Apoyar a identificar y comparar los procesos de una organización.", "Apoyar en la implementación de estrategias y modelos de cultura organizacional.", "Coadyuvar en la interpretación de información financiera.", "Apoyar en el registro de datos financieros, para la elaboración de reportes.", "Apoyar en la elaboración y evaluación de presupuestos.", "Auxiliar en la implementación de lineamientos y estrategias de cultura organizacional.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "sal", "names": ["Nutrición", "Nutriología"], "acts": ["Apoyar en el análisis de estudios que ayuden en el fortalecimiento de proyectos nutricionales.", "Proponer menús alimenticios y ejercicios físicos que mejoren los hábitos y la salud de las y los trabajadores de la Institución.", "Planificar, ejecutar y evaluar proyectos de educación nutricional y alimentaria a nivel individual y grupal.", "Elaborar planes o guías de alimentación de acuerdo con las necesidades de las y los trabajadores de la Institución.", "Otorgar recomendaciones nutricionales.", "Coadyuvar en la realización de talleres de educación alimenticia.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Pedagogía"], "acts": ["Apoyar en el diseño, programación, evaluación y logística de cursos de capacitación.", "Apoyar en la elaboración de detección de necesidades.", "Apoyar en el diseño y aplicación de evaluaciones.", "Apoyar en la revisión de materiales didácticos y realizar propuestas de mejora.", "Elaborar, ejecutar y evaluar proyectos de capacitación y actualización laboral.", "Elaborar propuestas educativas innovadoras.", "Planear, desarrollar y evaluar programas educativos.", "Apoyar a estudiantes con problemas de aprendizaje.", "Elaborar planes y programas de estudio.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Psicología", "Psicología Organizacional", "Psicología Social"], "acts": ["Apoyar en la investigación y desarrollo de programas para la prevención del delito situacional.", "Apoyar en el establecimiento de enlaces institucionales con organizaciones educativas y sociales para la realización de acciones relacionadas con la prevención del delito.", "Brindar apoyo psicológico a las víctimas que requieren acudir a diligencias en materia jurídica.", "Colaborar en proyectos de cultura organizacional.", "Elaborar perfiles de puesto.", "Apoyar en las áreas de capacitación.", "Apoyar en el diseño y aplicación de evaluaciones.", "Apoyar en las situaciones de crisis emocional.", "Apoyar en el reclutamiento de personal.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "for", "names": ["Química", "Químico Farmacéutico Industrial", "Químico Fármaco Biólogo", "Químico Industrial"], "acts": ["Apoyar en la preparación de soluciones de trabajo de laboratorio (ensayos de valoración y análisis de muestras biológicas y confirmativas).", "Apoyar en la codificación y control de reactivos y suministros.", "Apoyar en la verificación y reporte de presión de gases especiales.", "Apoyar en la implementación de sistemas de gestión de calidad (auditorías y certificaciones).", "Verificar el funcionamiento del equipo instrumental (balanzas, infrarrojos, cromatógrafos de gases, entre otros).", "Apoyar en la extracción y análisis de muestras.", "Apoyar en el diseño, operación, supervisión, control y análisis de procesos químico-biológicos.", "Realizar pruebas de orientación para determinar propiedades químicas y físicas de compuestos.", "Apoyar en la limpieza de equipos e instrumentos de laboratorio.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Relaciones Internacionales", "Relaciones Comerciales", "Comercio Internacional", "Negocios Internacionales"], "acts": ["Analizar temas de contexto nacional e internacional, para la elaboración de informes.", "Apoyar en la planeación, desarrollo y ejecución de proyectos estratégicos de comunicación interinstitucional.", "Proponer estrategias creativas, innovadoras, competitivas, basadas en una visión emprendedora.", "Elaborar informes de apoyo para la participación de funcionarios en eventos internacionales.", "Apoyar en la traducción y redacción de textos.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Seguridad Ciudadana"], "acts": ["Apoyar en la planeación, diseño y desarrollo de programas sectoriales preventivos.", "Generar estrategias innovadoras de organización, coordinación y vinculación para la prevención del delito.", "Generar estrategias para el uso y/o sistematización de información mediante la utilización de tecnologías.", "Colaborar en el desarrollo de programas y acciones coordinadas para la prevención del delito.", "Apoyar en el análisis delictivo, para la elaboración de informes estadísticos.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Sociología"], "acts": ["Apoyar en el análisis del comportamiento social en hechos delictivos, para la elaboración de informes.", "Apoyar en la elaboración de campañas dirigidas a la sociedad, fomentando la prevención del delito.", "Apoyar en la realización de reportes estadísticos de estudios de campo.", "Apoyar en la elaboración y procesamiento de datos.", "Apoyar en las áreas de capacitación.", "Apoyar en la elaboración de detección de necesidades.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "tec", "names": ["Telecomunicaciones", "Telecomunicaciones y Electrónica"], "acts": ["Apoyar en la instalación y mantenimiento de equipos de comunicación (líneas telefónicas, conmutadores, entre otros).", "Apoyar en el mantenimiento de dispositivos electrónicos.", "Apoyar en el soporte de redes y telefonía.", "Apoyar en el soporte técnico de equipos electrónicos y de radiocomunicación satelital.", "Apoyar en la instalación de sistemas de comunicación por videoconferencias.", "Apoyar en la automatización de sistemas electrónicos.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "tec", "names": ["Telemática"], "acts": ["Apoyar en el diseño y administración de sistemas de información, transmisión y recepción de datos.", "Apoyar en la revisión, diseño, soporte e instalación de redes informáticas (alámbricas e inalámbricas).", "Apoyar en el diseño e implementación en equipos de comunicaciones.", "Apoyar en el diseño y funcionamiento de bases de datos.", "Analizar problemas y proponer soluciones integrales, haciendo uso de recursos tecnológicos.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "S", "a": "jur", "names": ["Trabajo Social"], "acts": ["Estructurar entrevistas para realizar estudios socioeconómicos.", "Apoyar en los programas para la prevención del delito.", "Desarrollar estrategias que contribuyan a superar situaciones sociales problemáticas.", "Apoyar en la realización de reportes estadísticos.", "Diseñar y desarrollar programas que generen condiciones para el fortalecimiento del actuar individual.", "Apoyar en las áreas de capacitación.", "Apoyar en la elaboración de detección de necesidades.", "Apoyar en la elaboración y organización de documentos.", "Apoyar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "adm", "names": ["Administración", "Administración de Recursos Humanos"], "acts": ["Auxiliar en la administración de recursos humanos, recursos materiales y financieros.", "Auxiliar en la elaboración de documentación administrativa y contable.", "Auxiliar en el manejo de tecnologías de la información y de la comunicación.", "Auxiliar en el registro de información contable y administrativa.", "Auxiliar en la recopilación, captura y control de datos.", "Auxiliar en la organización y actualización de expedientes del personal.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "adm", "names": ["Automatización y Control Eléctrico Industrial"], "acts": ["Auxiliar en la implementación de instrumentos de medición de parámetros eléctricos y físicos en los equipos y sistemas.", "Auxiliar en el mantenimiento de las fuentes de alimentación eléctrica.", "Auxiliar en la revisión de operación y control de motores eléctricos de corriente alterna.", "Auxiliar en la solución de problemas que puedan surgir con los dispositivos eléctricos.", "Auxiliar en el mantenimiento eléctrico.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "adm", "names": ["Comercio Internacional"], "acts": ["Auxiliar en la aplicación y análisis de estudio de mercadeo internacional.", "Auxiliar en el análisis y aplicación jurídica del comercio exterior bajo las normatividades vigentes.", "Auxiliar en el registro y análisis de datos financieros o contables.", "Auxiliar en el análisis de disposiciones jurídicas en materia internacional.", "Auxiliar en la traducción de textos o documentos en materia jurídica.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "tec", "names": ["Computación", "Informática", "Mantenimiento de Equipo de Cómputo", "Programación Redes de cómputo"], "acts": ["Auxiliar en el manejo de tecnologías de la información y de la comunicación, así como de la paquetería.", "Auxiliar en el manejo y creación de sitios o páginas web.", "Auxiliar en el mantenimiento preventivo y correctivo de hardware.", "Auxiliar en el desarrollo e instalación de software.", "Auxiliar en la solución de problemas computacionales.", "Auxiliar en la configuración del equipo de cómputo.", "Auxiliar en la programación, administración y captura de información en la base de datos.", "Auxiliar en la revisión, diseño, soporte e instalación de redes informáticas (alámbricas e inalámbricas).", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "adm", "names": ["Contabilidad con Informática"], "acts": ["Auxiliar en la elaboración de conciliaciones bancarias.", "Auxiliar en la elaboración de reportes contables.", "Auxiliar en la revisión de la normatividad presupuestal vigente.", "Auxiliar en el análisis de la información financiera.", "Auxiliar en la elaboración y análisis de información financiera cuantitativa y cualitativa.", "Auxiliar en la recopilación y captura de datos.", "Auxiliar en la programación y administración de bases de datos.", "Auxiliar en la elaboración de informes estadísticos.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "adm", "names": ["Contabilidad", "Contaduría"], "acts": ["Auxiliar en la elaboración de conciliaciones bancarias.", "Auxiliar en la elaboración de reportes contables.", "Auxiliar en la revisión de la normatividad presupuestal vigente.", "Auxiliar en el registro, análisis y control de datos financieros.", "Auxiliar en la obtención de datos contables.", "Auxiliar en la elaboración y análisis de información financiera cuantitativa y cualitativa.", "Auxiliar en la recopilación y captura de datos.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "com", "names": ["Diseño Gráfico Digital"], "acts": ["Auxiliar en el diseño y elaboración de ilustraciones o digitalización de proyectos gráficos.", "Auxiliar en la producción de elementos gráficos para su difusión.", "Auxiliar en el monitoreo de contenido multimedia.", "Auxiliar en la aplicación de estrategias comunicativas para la difusión de notas periodísticas y noticias.", "Auxiliar en la participación de creación y diseño de contenido para notas periodísticas y noticias.", "Auxiliar en la creación y diseño de flyers, carteles, post y trípticos a través de propuestas innovadoras.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "sal", "names": ["Enfermería"], "acts": ["Auxiliar en el análisis de estudios de sangre bajo técnicas de venopunción o flebotomía.", "Auxiliar en el diseño y difusión de programas de prevención, promoción y detección de riesgos a la salud.", "Auxiliar en la toma de signos vitales y somatometría.", "Auxiliar en la aplicación del esquema de vacunación universal al personal de la Institución.", "Auxiliar en brindar primeros auxilios o estabilización al paciente en caso de ser necesario.", "Auxiliar en la regeneración tisular mediante la curación de heridas.", "Auxiliar en la elaboración de reportes médicos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes médicos."]}, {"lv": "M", "a": "tec", "names": ["Gestión de Ciberseguridad"], "acts": ["Auxiliar en la detección, prevención y evaluación de factores de riesgo que amenacen la seguridad del software.", "Auxiliar en la prevención y seguimiento a la mitigación de ataques a los activos de información.", "Auxiliar en el seguimiento de políticas internas de seguridad de la información.", "Participar en la instalación y configuración de sistemas de seguridad cibernética.", "Auxiliar en la capacitación a usuarios en materia de informática.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "adm", "names": ["Instalaciones y Mantenimiento Eléctrico"], "acts": ["Auxiliar en la revisión de las instalaciones y sistemas eléctricos.", "Auxiliar en las instalaciones eléctricas de media y baja tensión.", "Auxiliar en la supervisión de sistemas y equipos eléctricos empleando circuitos analógicos y digitales.", "Auxiliar en la inspección del equipamiento eléctrico para sus respectivas soluciones correctivas y preventivas.", "Auxiliar en el mantenimiento de los sistemas de iluminación.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "for", "names": ["Laboratorista Químico"], "acts": ["Auxiliar en la calibración y limpieza de equipos de laboratorio.", "Auxiliar en el control de procedimientos y técnicas, para la obtención de sustancias.", "Auxiliar en el monitoreo de reactivos.", "Auxiliar en el funcionamiento del equipo.", "Auxiliar en el análisis cuantitativo químico y microbiológico.", "Auxiliar en la recopilación y captura de datos.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "adm", "names": ["Aeronáutica", "Laministería y Recubrimiento de las Aeronaves", "Mantenimiento de Motores y Planeadores", "Mantenimiento Clase I con Capacidad de Ala Fija y Rotativa"], "acts": ["Auxiliar en el mantenimiento, reparación y modificación a dispositivos, máquinas y equipos de las aeronaves.", "Auxiliar en la instalación de componentes de los motores.", "Auxiliar en el análisis de normas nacionales e internacionales para su cumplimiento y aplicación en la materia.", "Auxiliar en el manejo y aplicación de manuales aeronáuticos.", "Auxiliar en la interpretación de manuales, dibujos técnicos y diagramas eléctricos.", "Auxiliar en la recopilación y captura de datos.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "com", "names": ["Mercadotecnia"], "acts": ["Auxiliar en la creación de contenidos digitales para la innovación continua.", "Auxiliar en las propuestas del diseño del contenido en la plataforma digital y redes sociales.", "Auxiliar en el análisis de datos periodísticos.", "Auxiliar en la elaboración y diseño de flyers, trípticos y volantes para su difusión.", "Auxiliar en el diseño de campañas para la prevención del delito.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "adm", "names": ["Mecatrónica"], "acts": ["Auxiliar en el mantenimiento preventivo y correctivo de sistemas mecánicos.", "Auxiliar en la instalación y mantenimiento de equipos mecánicos y eléctricos.", "Auxiliar en el diagnóstico de fallas en sistemas mecatrónicos.", "Auxiliar en la programación de dispositivos electrónicos.", "Auxiliar en el análisis y síntesis de mecanismos eléctricos.", "Auxiliar en la revisión de maquinaria y equipo.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "sal", "names": ["Nutrición Humana"], "acts": ["Auxiliar en el diseño y difusión de programas de prevención, promoción y detección de riesgos a la salud nutricional.", "Auxiliar en la difusión de la clasificación de grupos de alimentos y fuentes de alimentos.", "Auxiliar en orientar a pacientes para una alimentación saludable.", "Auxiliar en la evaluación del estado de nutrición del personal de la Institución.", "Auxiliar en la detección de problemas alimentarios y de metabolismo.", "Auxiliar en el diseño y elaboración de capacitación al personal de la Institución en los correctos hábitos de alimentación e higiene y conservación de los alimentos.", "Auxiliar en la elaboración de reportes nutricionales de los pacientes.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "tec", "names": ["Sistemas Computacionales, Diseño de Aplicaciones Web y Base de Datos"], "acts": ["Auxiliar en el mantenimiento preventivo y correctivo de hardware.", "Auxiliar en el desarrollo e instalación de software.", "Auxiliar en la solución de problemas computacionales.", "Auxiliar en la programación y administración de bases de datos.", "Auxiliar en la administración de redes y sistemas de información.", "Auxiliar en la administración de servidores.", "Auxiliar en la elaboración de informes estadísticos.", "Auxiliar en el análisis y diseño de sistemas administrativos y computacionales.", "Auxiliar en la revisión, diseño, soporte e instalación de redes informáticas (alámbricas e inalámbricas).", "Auxiliar en la recopilación y captura de datos.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "adm", "names": ["Sistemas de Control Eléctrico"], "acts": ["Auxiliar en el mantenimiento de sistemas de video y sistemas de comunicación.", "Auxiliar en el mantenimiento y funcionamiento de unidades de disco duro y flexible.", "Auxiliar en el mantenimiento de circuitos monofásicos y trifásicos.", "Auxiliar en la instalación de diversos circuitos eléctricos y electrónicos.", "Auxiliar en el monitoreo de redes eléctricas.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "tec", "names": ["Sistemas Digitales"], "acts": ["Auxiliar en el manejo de tecnologías de la información y comunicación, así como de la paquetería.", "Auxiliar en el mantenimiento preventivo y correctivo de hardware y software en los equipos de cómputo.", "Auxiliar en la revisión de redes alámbricas e inalámbricas.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "tec", "names": ["Telecomunicaciones"], "acts": ["Auxiliar en la instalación y mantenimiento de equipos de comunicación (líneas telefónicas, conmutadores, entre otros).", "Auxiliar en el mantenimiento de dispositivos electrónicos.", "Auxiliar en la elaboración de la documentación de análisis de sistemas y en la realización de informes técnicos.", "Auxiliar en el soporte técnico de equipos electrónicos y de radiocomunicación satelital.", "Auxiliar en la instalación de sistemas de comunicación por videoconferencias.", "Auxiliar en la automatización de sistemas electrónicos.", "Auxiliar en la recopilación y captura de datos.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}, {"lv": "M", "a": "jur", "names": ["Trabajo Social"], "acts": ["Auxiliar en el análisis del comportamiento social en hechos delictivos.", "Auxiliar en la elaboración de campañas dirigidas a la sociedad, fomentando la prevención del delito.", "Auxiliar en las actividades de capacitación.", "Auxiliar en la realización de entrevistas.", "Auxiliar en la realización de estudios socioeconómicos a las víctimas y ofendidos por delitos.", "Auxiliar en la orientación a las víctimas u ofendidos del delito.", "Auxiliar en la recopilación y captura de datos.", "Auxiliar en la elaboración y organización de documentos.", "Auxiliar en el fotocopiado y escaneo de documentos e integración de expedientes."]}]};
+const PAGES = {"7": ["S", "Actuaría"], "8": ["S", "Administración"], "9": ["S", "Administración de Empresas"], "10": ["S", "Administración Industrial"], "11": ["S", "Administración de Negocios Internacionales"], "12": ["S", "Antropología"], "13": ["S", "Antropología Física"], "14": ["S", "Antropología Social"], "15": ["S", "Archivonomía"], "16": ["S", "Arqueología"], "17": ["S", "Arquitectura"], "18": ["S", "Biblioteconomía"], "19": ["S", "Biología"], "20": ["S", "Bioquímica"], "21": ["S", "Ciencia Forense"], "22": ["S", "Criminalística"], "23": ["S", "Criminología"], "24": ["S", "Criminalística y Criminología"], "25": ["S", "Ciencias Políticas y Administración Pública"], "26": ["S", "Cirujano Dentista"], "27": ["S", "Estomatología"], "28": ["S", "Odontología"], "29": ["S", "Computación"], "30": ["S", "Sistemas Computacionales"], "31": ["S", "Contaduría"], "32": ["S", "Contaduría Pública"], "33": ["S", "Contaduría y Finanzas"], "34": ["S", "Comunicación"], "35": ["S", "Ciencias de la Comunicación"], "36": ["S", "Comunicación y periodismo"], "37": ["S", "Diseño Gráfico"], "38": ["S", "Diseño, Animación y Arte Digital"], "39": ["S", "Diseño Digital y Animación"], "40": ["S", "Derecho"], "41": ["S", "Etnohistoria"], "42": ["S", "Economía"], "43": ["S", "Informática"], "44": ["S", "Informática Administrativa"], "45": ["S", "Etnología"], "46": ["S", "Historia"], "47": ["S", "Idiomas"], "48": ["S", "Ingeniería Biónica"], "49": ["S", "Ingeniería en Aeronáutica"], "50": ["S", "Ingeniería Civil"], "51": ["S", "Ingeniería en Control y Automatización"], "52": ["S", "Ingeniería Eléctrica"], "53": ["S", "Ingeniería Farmacéutica"], "54": ["S", "Ingeniería Industrial"], "55": ["S", "Ingeniería Industrial y de Sistemas"], "56": ["S", "Ingeniería Mecánica"], "57": ["S", "Ingeniería de Software y Redes"], "58": ["S", "Ingeniería en Tecnologías de la Información y Comunicaciones"], "59": ["S", "Matemáticas"], "60": ["S", "Matemáticas aplicadas"], "61": ["S", "Mecatrónica"], "62": ["S", "Medicina Veterinaria y Zootecnia"], "63": ["S", "Mercadotecnia"], "64": ["S", "Mercadotecnia y Publicidad en Entornos Digitales"], "65": ["S", "Negocios Digitales"], "66": ["S", "Nutrición"], "67": ["S", "Nutriología"], "68": ["S", "Pedagogía"], "69": ["S", "Psicología"], "70": ["S", "Psicología Organizacional"], "71": ["S", "Psicología Social"], "72": ["S", "Química"], "73": ["S", "Químico Farmacéutico Industrial"], "74": ["S", "Químico Fármaco Biólogo"], "75": ["S", "Químico Industrial"], "76": ["S", "Relaciones Internacionales"], "77": ["S", "Relaciones Comerciales"], "78": ["S", "Comercio Internacional"], "79": ["S", "Negocios Internacionales"], "80": ["S", "Seguridad Ciudadana"], "81": ["S", "Sociología"], "82": ["S", "Telecomunicaciones"], "83": ["S", "Telecomunicaciones y Electrónica"], "84": ["S", "Telemática"], "85": ["S", "Trabajo Social"], "86": ["M", "Administración"], "87": ["M", "Administración de Recursos Humanos"], "88": ["M", "Automatización y Control Eléctrico Industrial"], "89": ["M", "Comercio Internacional"], "90": ["M", "Computación"], "91": ["M", "Informática"], "92": ["M", "Mantenimiento de Equipo de Cómputo"], "93": ["M", "Programación Redes de cómputo"], "94": ["M", "Contabilidad con Informática"], "95": ["M", "Contabilidad"], "96": ["M", "Contaduría"], "97": ["M", "Diseño Gráfico Digital"], "98": ["M", "Enfermería"], "99": ["M", "Gestión de Ciberseguridad"], "100": ["M", "Instalaciones y Mantenimiento Eléctrico"], "101": ["M", "Laboratorista Químico"], "102": ["M", "Aeronáutica"], "103": ["M", "Laministería y Recubrimiento de las Aeronaves"], "104": ["M", "Mantenimiento de Motores y Planeadores"], "105": ["M", "Mantenimiento Clase I con Capacidad de Ala Fija y Rotativa"], "106": ["M", "Mercadotecnia"], "107": ["M", "Mecatrónica"], "108": ["M", "Nutrición Humana"], "109": ["M", "Sistemas Computacionales, Diseño de Aplicaciones Web y Base de Datos"], "110": ["M", "Sistemas de Control Eléctrico"], "111": ["M", "Sistemas Digitales"], "112": ["M", "Telecomunicaciones"], "113": ["M", "Trabajo Social"]};
+
+/* ===== Utilidades ===== */
+const $v = document.getElementById("view");
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const slug = s => norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const ICON_S = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+const hot = (href,[x0,y0,x1,y1],h,label,cls="") => `<a class="hot ${cls}" href="${href}" aria-label="${esc(label)}" style="left:${x0/10.8}%;top:${y0/h*100}%;width:${(x1-x0)/10.8}%;height:${(y1-y0)/h*100}%"></a>`;
+const shot = (src,h,alt,hots="") => `<figure class="shot"><img src="${src}" width="1080" height="${h}" alt="${esc(alt)}">${hots}</figure>`;
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("on"),1800)}
+async function copyText(t, btn){
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy")}catch(_){} ta.remove(); }
+  if(btn){btn.classList.add("done");btn.textContent="Copiado";setTimeout(()=>{btn.classList.remove("done");btn.textContent="Copiar"},1600)}
+  toast("Texto copiado");
+}
+const store = {
+  get(k,d){try{const v=localStorage.getItem("fgr_ss_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("fgr_ss_"+k,JSON.stringify(v))}catch(e){}}
+};
+
+/* =====================================================================
+   GUÍA DEL PROGRAMA
+   ===================================================================== */
+const GUIDE = [
+  {id:"inicio",      t:"Portada"},
+  {id:"contenido",   t:"Contenido"},
+  {id:"beneficios",  t:"Beneficios del programa", s:1},
+  {id:"requisitos",  t:"Aspectos a considerar", s:2},
+  {id:"verificador", t:"Verifique si cumple", s:2},
+  {id:"postulacion", t:"Postulación al programa", s:3},
+  {id:"paso1",       t:"Paso 1: datos y currículum vitae", s:3, p:1},
+  {id:"correo",      t:"Asistente de correo", s:3, p:1},
+  {id:"paso2",       t:"Paso 2: revisión de su perfil", s:3, p:2},
+  {id:"documentos",  t:"Paso 3: documentos del expediente", s:3, p:3},
+  {id:"formato",     t:"Paso 3: formato de solicitud", s:3, p:3},
+  {id:"envio",       t:"Paso 3: envío del expediente", s:3, p:3},
+  {id:"paso4",       t:"Paso 4: validación y registro", s:4, p:4},
+  {id:"paso5",       t:"Paso 5: cita y entrevista", s:4, p:5},
+  {id:"durante",     t:"Durante la prestación del servicio", s:5},
+  {id:"preguntas",   t:"Preguntas frecuentes", s:6},
+  {id:"informes",    t:"Informes y domicilios", s:7},
+  {id:"cierre",      t:"Cierre"},
+];
+const GIDX = Object.fromEntries(GUIDE.map((g,i)=>[g.id,i]));
+
+function head(){
+  return `<figure class="shot"><img src="img/guia/encabezado.webp" width="1080" height="204" alt="Fiscalía General de la República · Oficialía Mayor · Unidad Especializada de Recursos Humanos · Unidad de Prestaciones y Servicios · Administración Especializada de Vinculación y Servicio Social · Administración Especial del Programa de Servicio Social y Prácticas Profesionales">${hot("#/guia",[0,0,430,204],204,"Inicio de la guía","home")}</figure>
+  <div class="band">${BREAD}</div>`;
+}
+function eyebrow(g){
+  if(!g.s) return "";
+  return `<p class="eb">Sección ${g.s} de 7${g.p?` · Paso ${g.p} de 5`:""}</p>`;
+}
+function nav(id, nextLabel){
+  const i=GIDX[id], nx=GUIDE[i+1], pv=GUIDE[i-1];
+  return `<div class="navrow">
+    ${nx?`<a class="btn solid" href="#/guia/${nx.id}">${nextLabel||("Siguiente: "+nx.t)} <span>→</span></a>`:""}
+    ${pv?`<a class="btn ghost small" href="#/guia/${pv.id==="inicio"?"":pv.id}">‹ Anterior: ${pv.t}</a>`:""}
+    <p class="pgn">Página ${i+1} de ${GUIDE.length} · <a href="#/guia/contenido">Contenido</a></p></div>`;
+}
+function page(id, body, nextLabel){
+  const g=GUIDE[GIDX[id]];
+  $v.innerHTML = `<div class="fade" style="display:flex;flex-direction:column;flex:1">${head()}
+    <div class="g">${eyebrow(g)}<h1>${g.h||g.t}</h1>${body}</div>${nav(id,nextLabel)}</div>`;
+  wireCommon();
+}
+/* «Ver más» genérico */
+function wireCommon(){
+  document.querySelectorAll("[data-more]").forEach(b=>{
+    b.onclick=()=>{
+      const el=document.getElementById(b.dataset.more), open=el.hidden;
+      el.hidden=!open; b.setAttribute("aria-expanded",open);
+      b.textContent=open?"− Ver menos":"+ Ver más";
+    };
+  });
+  document.querySelectorAll(".car").forEach(initCarousel);
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(document.getElementById(b.dataset.copy).innerText,b));
+}
+let moreN=0;
+function more(text, light=false){
+  const id="m"+(++moreN);
+  return light
+    ? `<button class="lightmore" data-more="${id}" aria-expanded="false" aria-controls="${id}">+ Ver más</button><div class="ldet" id="${id}" hidden>${text}</div>`
+    : `<div class="more"><button data-more="${id}" aria-expanded="false" aria-controls="${id}">+ Ver más</button></div><div class="det" id="${id}" hidden>${text}</div>`;
+}
+function carousel(title, items, note, opt={}){
+  return `<div class="car${opt.wide?" wide":""}" aria-roledescription="carrusel" aria-label="${esc(title)}">
+    <div class="track">${items.map((it,i)=>`<figure>${opt.wide?`<a href="${it.img}" target="_blank" rel="noopener" title="Ampliar imagen">`:""}<img src="${it.img}" width="720" height="1000" loading="lazy" alt="${opt.label===""?"":(opt.label||"Paso")+" "+(i+1)+": "}${esc(it.txt.replace(/<[^>]+>/g,""))}">${opt.wide?"</a>":""}<figcaption>${opt.label===""?"":`<b>${opt.label||"Paso"} ${i+1}.</b> `}${it.txt}</figcaption></figure>`).join("")}</div>
+    <div class="ctr"><button type="button" data-dir="-1" aria-label="Anterior">‹</button><div class="dots">${items.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</div><button type="button" data-dir="1" aria-label="Siguiente">›</button></div>
+    ${note?`<p class="cap">${note}</p>`:""}</div>`;
+}
+function initCarousel(c){
+  const tr=c.querySelector(".track"), figs=[...tr.children], dots=[...c.querySelectorAll(".dots i")];
+  const cur=()=>{let best=0,bd=1e9;figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft-tr.scrollLeft-(tr.clientWidth-f.clientWidth)/2);if(d<bd){bd=d;best=i}});return best};
+  tr.addEventListener("scroll",()=>{const k=cur();dots.forEach((d,i)=>d.classList.toggle("on",i===k))},{passive:true});
+  c.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{const k=Math.max(0,Math.min(figs.length-1,cur()+ +b.dataset.dir));tr.scrollTo({left:figs[k].offsetLeft-(tr.clientWidth-figs[k].clientWidth)/2,behavior:"smooth"})});
+}
+const ANUIES_CAR = carousel("Cómo verificar su institución en la ANUIES",[
+  {img:"img/carrusel/anuies1.webp",txt:"Ingrese al directorio de instituciones asociadas: anuies.mx/instituciones-asociadas."},
+  {img:"img/carrusel/anuies2.webp",txt:"En «Busca por entidad», seleccione su entidad federativa."},
+  {img:"img/carrusel/anuies3.webp",txt:"Localice su institución en la lista. Puede abrir su ficha para confirmar los datos."},
+],"Deslice para ver los 3 pasos. (Referente a las páginas consultadas en diciembre de 2026.)");
+const OM_CAR = carousel("Dónde consultar los requisitos y el formato",[
+  {img:"img/carrusel/om1.webp",txt:"Ingrese a la página de la Oficialía Mayor: fgr.org.mx/swb/FGR/OM."},
+  {img:"img/carrusel/om2.webp",txt:"Desplácese hasta «Documentos OM» y despliegue «Archivos»."},
+  {img:"img/carrusel/om3.webp",txt:"Seleccione «Consulta PDF» en «Requisitos para Servicio Social y/o Prácticas Profesionales» y en «Solicitud de Servicio Social y Prácticas Profesionales»."},
+],"Deslice para ver los 3 pasos. (Referente a las páginas consultadas en diciembre de 2026.)");
+
+/* ---------- 1. Portada (diapositiva) ---------- */
+function gInicio(){
+  const H=1770;
+  $v.innerHTML=`<div class="fade">${shot("img/guia/portada.webp",H,"Servicio Social y Prácticas Profesionales. $1,800 M.N. de apoyo económico mensual; 4 horas continuas, entre las 9:00 y las 20:00 horas; 5 días, de lunes a viernes. Esta guía explica, paso a paso, cómo integrar y enviar su solicitud, qué sucede después y cómo se desarrolla el servicio.",
+    hot("#/guia/contenido",[78,1632,1000,1734],H,"Comenzar"))}
+    <div class="navrow" style="padding-top:14px"><a class="btn ghost small" href="#/catalogo">Consultar el catálogo de carreras <span>→</span></a></div></div>`;
+}
+/* ---------- 2. Contenido (diapositiva) ---------- */
+function gContenido(){
+  const H=1770, rows=[[530,656],[656,796],[796,938],[938,1080],[1080,1222],[1222,1364],[1364,1506]];
+  const dest=["beneficios","requisitos","postulacion","paso4","durante","preguntas","informes"];
+  const names=["Beneficios del programa","Aspectos a considerar","Postulación al programa","Validación y cita","Durante la prestación del servicio","Preguntas frecuentes","Informes y domicilios"];
+  $v.innerHTML=`<div class="fade">${shot("img/guia/contenido.webp",H,"Contenido: "+names.join(", "),
+    hot("#/guia",[0,0,430,204],H,"Inicio","home")+rows.map((r,i)=>hot("#/guia/"+dest[i],[80,r[0],1000,r[1]],H,names[i])).join(""))}${nav("contenido","Comenzar: Beneficios del programa")}</div>`;
+}
+/* ---------- 3. Beneficios (diapositiva) ---------- */
+function gBeneficios(){
+  const H=1770;
+  $v.innerHTML=`<div class="fade">${shot("img/guia/beneficios.webp",H,"Beneficios del programa: experiencia profesional en una institución federal de procuración de justicia; apoyo económico de $1,800.00 M.N. mensuales, por un periodo máximo de 6 meses, previa autorización presupuestal; horario establecido de 4 horas continuas por día, de lunes a viernes, entre las 9:00 y las 20:00 horas; desarrollo profesional mediante la aplicación práctica de los conocimientos de su carrera.",
+    hot("#/guia",[0,0,430,204],H,"Inicio","home")+hot("#/catalogo",[80,1610,1000,1704],H,"Consultar el catálogo de carreras"))}${nav("beneficios")}</div>`;
+}
+/* ---------- 4. Aspectos a considerar ---------- */
+function gRequisitos(){
+  const req=[
+    ["Promedio general mínimo de 8.0.", "Indíquelo en el formato de solicitud y en su primer correo."],
+    ["Servicio social: mínimo 70% de créditos cubiertos al momento de la emisión de la carta de presentación.", "La carta de presentación, expedida por su institución educativa en papel membretado y con sello, debe indicar el porcentaje de créditos cubiertos y las horas que debe cubrir. Si no indica el porcentaje, presente su constancia de estudios o historial académico original."],
+    ["Prácticas profesionales y homólogos: requisito para titulación señalado por su institución educativa, que establece el porcentaje de créditos y el tiempo.", "Proceden únicamente si son un requisito para titulación señalado por su institución educativa. No se admiten para adquirir experiencia ni se asignan asesores. Su carta de presentación debe indicar el porcentaje de créditos y las horas que fija su institución."],
+    ["Institución educativa incorporada a la ANUIES o con Convenio de Vinculación vigente con la Unidad Especializada de Recursos Humanos de la FGR.", `Verifíquelo en el directorio de la ANUIES, seleccionando su entidad federativa. Si su institución no aparece, consulte en el área de servicio social de su institución si existe Convenio de Vinculación vigente con la Fiscalía General de la República.`],
+  ];
+  page("requisitos", `<div class="lead">Antes de postularse, verifique que cumple con la totalidad de los requisitos que corresponden a su trámite:</div>
+    ${req.map(([t,d])=>`<div class="ncard"><span class="ck" aria-hidden="true">✓</span><div class="in">${t}${more(d)}</div></div>`).join("")}
+    <h2>¿Cómo verifico mi institución en la ANUIES?</h2>
+    <div class="card"><p class="b reg">La Asociación Nacional de Universidades e Instituciones de Educación Superior (ANUIES) agrupa a instituciones de educación superior de todo el país. Su directorio permite verificar si una institución está incorporada.</p></div>
+    <a class="btn ghost small" href="${ANUIES_URL}" target="_blank" rel="noopener">Consultar el directorio de la ANUIES <span>↗</span></a>
+    ${ANUIES_CAR}`, "Siguiente: Verifique si cumple (4 preguntas)");
+}
+/* ---------- 5. Verificador ---------- */
+function gVerificador(){
+  page("verificador", `<p>Responda cuatro preguntas para saber si cumple con los requisitos mínimos antes de postularse.</p>
+    <div class="tool" id="ver"><h3>Verificador</h3><div id="vq"></div><div id="vr" aria-live="polite"></div></div>`, "Siguiente: Postulación al programa");
+  const st={};
+  const Q=()=>{
+    const qs=[{k:"tr",l:"1. ¿Qué trámite realizará?",o:[["ss","Servicio social"],["pp","Prácticas profesionales"],["ho","Homólogo"]]},
+              {k:"pr",l:"2. ¿Su promedio general es de 8.0 o mayor?",o:[["si","Sí"],["no","No"]]}];
+    if(st.tr==="ss") qs.push({k:"cr",l:"3. ¿Tiene cubierto al menos el 70% de los créditos de su carrera?",o:[["si","Sí"],["no","No"]]});
+    else if(st.tr) qs.push({k:"cr",l:"3. ¿Su institución educativa establece las prácticas profesionales u homólogo como requisito para titulación?",o:[["si","Sí"],["no","No"],["ns","No lo sé"]]});
+    if(st.tr) qs.push({k:"in",l:"4. ¿Su institución educativa está incorporada a la ANUIES o tiene Convenio de Vinculación vigente con la FGR?",o:[["si","Sí"],["no","No"],["ns","No lo sé"]]});
+    return qs;
+  };
+  function render(){
+    const qs=Q();
+    document.getElementById("vq").innerHTML=qs.map(q=>`<div class="q" role="group" aria-label="${esc(q.l)}"><div class="ql">${q.l}</div><div class="opts">${q.o.map(([v,l])=>`<button type="button" class="opt${st[q.k]===v?" on":""}" data-k="${q.k}" data-v="${v}" aria-pressed="${st[q.k]===v}">${l}</button>`).join("")}</div></div>`).join("");
+    document.querySelectorAll("#vq .opt").forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v; if(b.dataset.k==="tr") delete st.cr; render();});
+    const done = qs.every(q=>st[q.k]);
+    const R=document.getElementById("vr");
+    if(!done){R.innerHTML="";return}
+    const fails=[], unsure=[];
+    if(st.pr==="no") fails.push("El programa requiere un promedio general mínimo de 8.0.");
+    if(st.cr==="no") fails.push(st.tr==="ss"?"Para servicio social se requiere un mínimo de 70% de créditos cubiertos al momento de la emisión de la carta de presentación.":"Las prácticas profesionales y los homólogos proceden únicamente cuando su institución educativa los establece como requisito para titulación. No se admiten para adquirir experiencia.");
+    if(st.cr==="ns") unsure.push("Confirme con el área de servicio social de su institución educativa si las prácticas profesionales u homólogo son requisito para titulación.");
+    if(st.in==="no") fails.push("Su institución educativa debe estar incorporada a la ANUIES o contar con Convenio de Vinculación vigente con la Unidad Especializada de Recursos Humanos de la FGR.");
+    if(st.in==="ns") unsure.push(`Verifique su institución en el directorio de la ANUIES (<a href="#/guia/requisitos">vea cómo hacerlo</a>). Si no aparece, consulte en el área de servicio social de su institución si existe Convenio de Vinculación vigente con la FGR.`);
+    if(fails.length) R.innerHTML=`<div class="res-no"><h4>Por ahora no cumple con los requisitos mínimos</h4><ul class="bullets" style="margin:6px 0 0">${fails.map(f=>`<li style="font-weight:500">${f}</li>`).join("")}</ul></div>`;
+    else if(unsure.length) R.innerHTML=`<div class="res-q"><h4>Antes de postularse, confirme lo siguiente</h4><ul class="bullets" style="margin:6px 0 0">${unsure.map(f=>`<li style="font-weight:500">${f}</li>`).join("")}</ul></div>`;
+    else R.innerHTML=`<div class="res-ok"><h4>Cumple con los requisitos mínimos para postularse</h4>Este resultado no constituye una aceptación al programa: la Administración Especializada de Vinculación y Servicio Social revisa cada perfil.<a class="btn solid" href="#/guia/postulacion" style="margin-top:12px">Continuar: Postulación al programa <span>→</span></a></div>`;
+    R.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  render();
+}
+/* ---------- 6. Postulación ---------- */
+function gPostulacion(){
+  const s=[["paso1","Envíe sus datos y su currículum vitae con fotografía."],["paso2","Revisión de su perfil. Si es candidata o candidato, recibe los requisitos y el formato de solicitud."],["documentos","Integre y envíe su expediente digital."],["paso4","Validación de su expediente, registro y asignación de cita."],["paso5","Cita de recepción de documentos y entrevista."]];
+  page("postulacion", `<p>La postulación se realiza por correo electrónico y consta de cinco pasos:</p>
+    <ol class="steps route">${s.map(([d,t],i)=>`<li><span class="n">${i+1}</span><a class="tx" href="#/guia/${d}">${t}<span class="go">Ver paso ${i+1} →</span></a></li>`).join("")}</ol>
+    <div class="box info"><b class="h">Agilice su trámite</b>Mientras revisan su currículum vitae, reúna los documentos del <a href="#/guia/documentos">paso 3</a>. Revise su correo con frecuencia, incluida la bandeja de correo no deseado.</div>
+    <div class="box note">Recibir un correo no significa haber sido aceptada o aceptado al programa. Los correos son informativos y sirven para revisar que cubre los requisitos para ser considerada o considerado como aspirante.</div>
+    <div class="box note">Los trámites y citas del programa se realizan exclusivamente en el domicilio de atención: ${DOM_ATENCION}.</div>`, "Comenzar: Paso 1");
+}
+/* ---------- 7. Paso 1 ---------- */
+const DATOS11=["Nombre completo","Licenciatura, ingeniería o carrera técnica","Institución educativa","Porcentaje de créditos cubiertos a la fecha","Promedio general","Trámite a realizar (servicio social, prácticas profesionales u homólogo)","Número de horas solicitadas","Teléfono local","Teléfono celular","Edad","CURP","Correo electrónico"];
+function gPaso1(){
+  page("paso1", `<p>Envíe su currículum vitae con fotografía y los siguientes datos:</p>
+    <ol class="bullets">${DATOS11.map(d=>`<li>${d}</li>`).join("")}</ol>
+    <div class="card"><p class="t">Correo de destino</p><p class="b">Ciudad de México: <a href="mailto:${MAIL_CDMX}">${MAIL_CDMX}</a><br>Otras entidades federativas: <a href="mailto:${MAIL_EST}">${MAIL_EST}</a></p></div>
+    <div class="box warn"><b class="h">Importante</b>Las prácticas profesionales deben ser un requisito de titulación. No se admiten para adquirir experiencia ni se asignan asesores.</div>
+    <div class="box note">Envíe sus datos únicamente a los correos oficiales del programa.</div>`, "Siguiente: Arme su correo con el asistente");
+}
+/* ---------- 8. Asistente de correo ---------- */
+function gCorreo(){
+  const F=[["ap","Apellido paterno"],["am","Apellido materno"],["no","Nombre(s)"],["ca","Licenciatura, ingeniería o carrera técnica","Tal como aparece en su institución. Ej.: Licenciatura en Derecho"],["in","Institución educativa"],["cr","Porcentaje de créditos cubiertos","Solo el número. Ej.: 75"],["pm","Promedio general","Ej.: 8.9"],["hr","Número de horas solicitadas","Ej.: 480"],["tl","Teléfono local","10 dígitos"],["tc","Teléfono celular","10 dígitos"],["ed","Edad"],["cu","CURP","18 caracteres"],["em","Correo electrónico"]];
+  const saved=store.get("correo",{});
+  page("correo", `<p>Escriba sus datos y el asistente arma el correo con el formato correcto, listo para copiar y enviar con su currículum vitae adjunto.</p>
+    <div class="tool"><h3>Asistente de correo</h3>
+      <p class="privacy">🔒 Sus datos no se envían ni se guardan en ningún servidor: el mensaje se arma en su dispositivo.</p>
+      <label class="f">¿Dónde realizará el servicio?<select id="c_ent"><option value="cdmx">Ciudad de México</option><option value="est">Otra entidad federativa</option></select></label>
+      <label class="f">Trámite a realizar<select id="c_tr"><option>Servicio Social</option><option>Prácticas Profesionales</option><option>Homólogo</option></select></label>
+      <div class="grid2">${F.slice(0,2).map(f=>fld(f)).join("")}</div>
+      ${F.slice(2).map(f=>fld(f)).join("")}
+      <div class="out" id="c_out"></div>
+      <a class="btn solid" id="c_mail" href="#">Abrir en mi aplicación de correo <span>↗</span></a>
+      <p class="privacy" style="margin-top:8px">Adjunte su currículum vitae con fotografía antes de enviar. Nombre sugerido del archivo: <b id="c_cv"></b></p>
+    </div>
+    <div class="box note">Envíe sus datos únicamente a los correos oficiales del programa.</div>`, "Siguiente: Paso 2");
+  function fld([k,l,h]){return `<label class="f">${l}${h?`<span class="h">${h}</span>`:""}<input id="c_${k}" autocomplete="off" value="${esc(saved[k]||"")}"></label>`}
+  const val=k=>document.getElementById("c_"+k).value.trim();
+  const ph=(v,p)=>v?esc(v):`<span class="ph">[${p}]</span>`;
+  function build(){
+    const d={};F.forEach(([k])=>d[k]=val(k)); const ent=document.getElementById("c_ent").value, tr=document.getElementById("c_tr").value;
+    const to=ent==="cdmx"?MAIL_CDMX:MAIL_EST;
+    const full=[d.no,d.ap,d.am].filter(Boolean).join(" "), apn=[d.ap,d.am,d.no].filter(Boolean).join(" ");
+    const subj=`Solicitud de ${tr} – ${d.ca||"[Carrera]"} – ${apn||"[Apellido paterno Apellido materno Nombre(s)]"}`;
+    const L=[["Nombre completo",full,"Nombre completo"],["Licenciatura, ingeniería o carrera técnica",d.ca,"Carrera"],["Institución educativa",d.in,"Institución"],["Porcentaje de créditos cubiertos a la fecha",d.cr?d.cr.replace(/%/g,"")+" %":"","00 %"],["Promedio general",d.pm,"0.0"],["Trámite a realizar",tr,""],["Número de horas solicitadas",d.hr,"000"],["Teléfono local",d.tl,"55 0000 0000"],["Teléfono celular",d.tc,"55 0000 0000"],["Edad",d.ed?d.ed.replace(/\s*años?/i,"")+" años":"","00 años"],["CURP",d.cu.toUpperCase(),"XXXX000000XXXXXX00"],["Correo electrónico",d.em.toLowerCase(),"correo@ejemplo.com"]];
+    const intro="Buen día:\n\nPor este medio solicito información para incorporarme al Programa de Servicio Social, Prácticas Profesionales y Homólogos de las Unidades Administrativas de la Fiscalía General de la República. Adjunto mi currículum vitae con fotografía y comparto mis datos:\n\n";
+    const outro="\n\nQuedo en espera de sus indicaciones.\n\nAtentamente,\n";
+    const plain=intro+L.map(([k,v,p])=>`• ${k}: ${v||"["+p+"]"}`).join("\n")+outro+(full||"[Nombre completo]");
+    const html=esc(intro)+L.map(([k,v,p])=>`• ${esc(k)}: ${ph(v,p)}`).join("\n")+esc(outro)+ph(full,"Nombre completo");
+    const cv="CV_"+[d.ap,d.am,d.no].filter(Boolean).map(s=>norm(s).toUpperCase().replace(/[^A-Z0-9]+/g,"_")).join("_")+".pdf";
+    document.getElementById("c_cv").textContent=apn?cv:"CV_APELLIDO_APELLIDO_NOMBRE.pdf";
+    document.getElementById("c_out").innerHTML=`
+      <div class="row"><div class="k">Para <button class="copy" data-copy="c_to">Copiar</button></div><div class="v" id="c_to">${to}</div></div>
+      <div class="row"><div class="k">Asunto <button class="copy" data-copy="c_su">Copiar</button></div><div class="v" id="c_su">${esc(subj)}</div></div>
+      <div class="row"><div class="k">Mensaje <button class="copy" data-copy="c_bo">Copiar</button></div><div class="v" id="c_bo">${html}</div></div>`;
+    document.querySelectorAll("#c_out [data-copy]").forEach(b=>b.onclick=()=>copyText(document.getElementById(b.dataset.copy).innerText,b));
+    document.getElementById("c_mail").href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(plain)}`;
+    // validaciones suaves
+    const cu=document.getElementById("c_cu"); cu.classList.toggle("bad", !!d.cu && !/^[A-Z]{4}\d{6}[HMX][A-Z]{5}[A-Z0-9]\d$/i.test(d.cu));
+    const em=document.getElementById("c_em"); em.classList.toggle("bad", !!d.em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.em));
+    const crI=document.getElementById("c_cr"); crI.classList.toggle("bad", !!d.cr && !(+d.cr.replace(/%/g,"")>=0 && +d.cr.replace(/%/g,"")<=100));
+  }
+  document.querySelectorAll(".tool input,.tool select").forEach(i=>i.addEventListener("input",build));
+  build();
+}
+/* ---------- 9. Paso 2 ---------- */
+function gPaso2(){
+  page("paso2", `<p>La Administración Especializada de Vinculación y Servicio Social revisa su perfil. Si es candidata o candidato, le envía por correo los Requisitos y el Formato de Solicitud de Servicio Social, Prácticas Profesionales y Homólogos.</p>
+    <div class="box info"><b class="h">Si las plazas de su carrera están cubiertas</b>Por la demanda del programa, las plazas de algunas carreras pueden estar cubiertas. De acuerdo con su perfil, es posible que se le proponga una vacante en otra área. Si le interesa, debe informarlo por el mismo medio.</div>
+    <h2>Así se ve el correo si es candidata o candidato</h2>
+    <div class="mail"><span class="tag">Ejemplo con datos sustituidos · el texto puede variar</span><div class="mh"><b>De:</b> Servicio Social &lt;serviciosocial@fgr.org.mx&gt;<br><b>Asunto:</b> Programa de Servicio Social, Prácticas Profesionales y Homólogos de las Unidades Administrativas de la Fiscalía General de la República</div><div class="mb"><p>[Nombre] buenos días;</p><p>En atención a su solicitud, me permito remitir los Requisitos y el Formato de «Solicitud para las personas estudiantes y egresadas de Servicio Social, Prácticas Profesionales y Homólogos».</p><p>[Indicaciones para integrar y enviar su expediente digital]</p></div><div class="att"><span>📎 FORMATO DE SOLICITUD.pdf</span><span>📎 REQUISITOS.pdf</span></div></div>
+    <h2>Así se ve el correo si las plazas están cubiertas</h2>
+    <div class="mail"><span class="tag">Ejemplo con datos sustituidos · el texto puede variar</span><div class="mh"><b>De:</b> Servicio Social &lt;serviciosocial@fgr.org.mx&gt;</div><div class="mb"><p>[Nombre] buenas tardes;</p><p>[…] debido a la demanda para realizar el Servicio Social, Prácticas Profesionales y Homólogos en la Fiscalía General de la República, las plazas para personas prestadoras de la carrera de [CARRERA] ya han sido cubiertas.</p><p>No obstante, de acuerdo con su perfil profesional, es posible asignarle una vacante con actividades administrativas en un área de [ÁREA]. Si la vacante es de su interés, deberá informarlo por este mismo medio.</p></div></div>
+    <div class="box ok"><b class="h">Mientras espera la respuesta</b>Reúna los documentos del paso 3. Los Requisitos y el Formato de Solicitud vigentes también se publican en la página de la Oficialía Mayor. <a href="#/guia/documentos">Ver los documentos</a></div>
+    <div class="box note">Recibir un correo no significa haber sido aceptada o aceptado al programa.</div>`, "Siguiente: Paso 3, documentos del expediente");
+}
+/* ---------- 10. Documentos ---------- */
+const INE_SVG=`<svg viewBox="0 0 216 200" role="img" aria-label="Esquema: hoja tamaño carta con la credencial para votar, frente arriba y reverso abajo, en tamaño original" style="display:block;max-width:260px;margin:10px auto 2px">
+  <rect x="38" y="4" width="140" height="190" fill="#fff" stroke="#9aa3b8"/>
+  <text x="108" y="16" font-size="8" text-anchor="middle" fill="#7a8499">Hoja tamaño carta</text>
+  <rect x="73" y="28" width="70" height="44" rx="4" fill="#eef1f9" stroke="#2c4592" stroke-width="1.5"/>
+  <text x="108" y="54" font-size="9" text-anchor="middle" fill="#2c4592" font-weight="700">FRENTE</text>
+  <rect x="73" y="84" width="70" height="44" rx="4" fill="#eef1f9" stroke="#2c4592" stroke-width="1.5"/>
+  <text x="108" y="110" font-size="9" text-anchor="middle" fill="#2c4592" font-weight="700">REVERSO</text>
+  <text x="108" y="148" font-size="8" text-anchor="middle" fill="#4a4f5a">Tamaño original</text>
+  <text x="108" y="160" font-size="8" text-anchor="middle" fill="#4a4f5a">Ambos lados</text>
+  <text x="108" y="172" font-size="8" text-anchor="middle" fill="#4a4f5a">Una sola hoja</text></svg>`;
+const N=n=>`<span class="num">${n}</span>`;
+const CARTA_MODELO=`<div class="paper" aria-label="Carta de presentación modelo">
+  <div class="mem">${N(1)} MEMBRETE DE SU INSTITUCIÓN EDUCATIVA</div>
+  <p class="r">[Ciudad], a [día] de [mes] de [año]</p>
+  <p class="c">CARTA DE PRESENTACIÓN</p>
+  <p>${N(2)}<b>Lic. Sergio Enrique Lara Gortarez</b><br>Administrador Especializado de Vinculación y Servicio Social de la Unidad Especializada de Recursos Humanos de la Fiscalía General de la República<br><b>P R E S E N T E</b></p>
+  <p>Por medio de la presente, me permito presentar a <span class="ph2">[Nombre completo]</span>, con número de <span class="ph2">[matrícula o cuenta]</span>, estudiante de la <span class="ph2">[Licenciatura en …]</span>, quien ha cubierto el ${N(3)}<span class="ph2">[00]%</span> de los créditos de su programa académico, para realizar su <span class="ph2">[servicio social / prácticas profesionales]</span> en la institución a su cargo, con una duración de ${N(4)}<span class="ph2">[000] horas</span>.</p>
+  <p>Sin otro particular, reciba un cordial saludo.</p>
+  <p class="c" style="font-weight:400!important">Atentamente</p>
+  <div class="sig"><div>${N(5)}<br><span class="ln">Firma</span><br>[Nombre y cargo de quien firma]</div><div>${N(6)}<div class="sello">SELLO</div></div></div>
+</div>
+<ol class="legend">
+  <li>${N(1)} Papel membretado de su institución educativa.</li>
+  <li>${N(2)} Dirigida al Lic. Sergio Enrique Lara Gortarez, Administrador Especializado de Vinculación y Servicio Social, o a Omar Bonilla Quiroz, Administrador Especial del Programa de Servicio Social y Prácticas Profesionales.</li>
+  <li>${N(3)} Porcentaje de créditos cubiertos. Si la carta no lo indica, presente también su constancia de estudios o historial académico.</li>
+  <li>${N(4)} Número de horas que debe cubrir.</li>
+  <li>${N(5)} Firma autógrafa (a mano) de quien la emite.</li>
+  <li>${N(6)} Sello de la institución educativa.</li>
+</ol>
+<div class="box warn"><b class="h">No se admiten</b>Cartas firmadas por ausencia (P.A.). Una carta con firma electrónica o código QR, sin firma autógrafa ni sello, no cumple con este requisito: la carta se entrega en original.</div>`;
+const IMSS_CAR = carousel("Cómo descargar la constancia de vigencia de derechos del IMSS",[
+  {img:"img/carrusel/imss1.webp",txt:"Ingrese a Servicios Digitales del IMSS, «Solicitud de constancia de vigencia de derechos»."},
+  {img:"img/carrusel/imss2.webp",txt:"Escriba su CURP, su Número de Seguridad Social (NSS) y su correo electrónico dos veces. Si no conoce su NSS, puede consultarlo en la misma página."},
+  {img:"img/carrusel/imss3.webp",txt:"Escriba las letras de la imagen, respetando mayúsculas y minúsculas, y seleccione «Continuar»."},
+  {img:"img/carrusel/imss4.webp",txt:"Recibirá en su correo el reporte de vigencia de derechos en PDF. Descárguelo e intégrelo a su expediente."},
+],"Los datos personales están ocultos. (Referente a las páginas consultadas en diciembre de 2026.)");
+const IMSSB_CAR = carousel("Cómo registrarse en el IMSS-Bienestar",[
+  {img:"img/carrusel/imssb1.webp",txt:"Ingrese a imssbienestar.gob.mx y seleccione «Regístrate»."},
+  {img:"img/carrusel/imssb2.webp",txt:"En la página de registro, seleccione «Regístrate aquí»."},
+  {img:"img/carrusel/imssb3.webp",txt:"Antes de comenzar, tenga a la mano su CURP, una fotografía de rostro, una identificación oficial vigente y un correo electrónico."},
+  {img:"img/carrusel/imssb4.webp",txt:"Ingrese su CURP, seleccione «Verificar» y complete el registro con su estado, teléfono celular y correo electrónico."},
+],"El registro en el IMSS-Bienestar es gratuito. (Referente a las páginas consultadas en diciembre de 2026.)");
+const CURP_CAR = carousel("Cómo descargar su CURP",[
+  {img:"img/carrusel/curp1.webp",txt:"Ingrese a gob.mx/curp. Si conoce su CURP, escríbala y seleccione «Buscar»."},
+  {img:"img/carrusel/curp2.webp",txt:"Si no conoce su CURP, seleccione «Datos Personales» y escriba su nombre, apellidos y fecha de nacimiento."},
+  {img:"img/carrusel/curp3.webp",txt:"Seleccione su sexo y su estado de nacimiento, y elija «Buscar». Descargue la constancia en PDF."},
+],"(Referente a las páginas consultadas en diciembre de 2026.)");
+const DOCS=[
+  ["Formato de solicitud con fotografía", `PDF editable. Vea <a href="#/guia/formato">cómo llenarlo</a>.`],
+  ["Carta de presentación", "Vea la carta modelo debajo de esta lista. Original, en papel membretado, con sello y firma autógrafa de quien la emite; las cartas firmadas por ausencia (P.A.) no se admiten. Dirigida al Lic. Sergio Enrique Lara Gortarez, Administrador Especializado de Vinculación y Servicio Social, o a Omar Bonilla Quiroz, Administrador Especial del Programa de Servicio Social y Prácticas Profesionales. Debe indicar el porcentaje de créditos y las horas a cubrir."],
+  ["Constancia de estudios o historial académico", "Original. Es obligatoria si su carta de presentación no indica el porcentaje de créditos cubiertos."],
+  ["Hoja de vigencia de derechos (seguridad social)", `Copia de la hoja de vigencia de derechos del IMSS, ISSSTE, ISSEMYM o ISSFAM, completamente requisitada y con sello digital, o póliza de gastos médicos mayores. Si cuenta con IMSS, descárguela en <a href="${IMSS_VIG_URL}" target="_blank" rel="noopener">Servicios Digitales del IMSS</a>.${IMSS_CAR}<p style="margin:10px 0 0!important;font-size:14.5px;font-weight:600!important">Si no cuenta con ninguno de ellos, realice el trámite para su atención médica gratuita en las instancias establecidas por las entidades federativas y el Gobierno Federal, por ejemplo, el IMSS-Bienestar en <a href="${IMSSB_URL}" target="_blank" rel="noopener">registro.imssbienestar.gob.mx</a>.</p>${IMSSB_CAR}`],
+  ["CURP", `Copia de la Clave Única de Registro de Población, en formato actualizado y validado. Descárguela en formato PDF en <a href="${CURP_URL}" target="_blank" rel="noopener">gob.mx/curp</a>.${CURP_CAR}`],
+  ["Identificación oficial", `Copia de la credencial para votar vigente, expedida por el INE, en tamaño original, por ambos lados, en una sola hoja.${INE_SVG}Si no cuenta con credencial para votar, presente copia del comprobante de trámite ante el INE y una identificación vigente con fotografía. También se acepta pasaporte vigente, expedido por la Secretaría de Relaciones Exteriores.`],
+  ["Comprobante de domicilio", "Debe coincidir exactamente con el domicilio de su credencial para votar. Si no coincide, solicite cita ante el INE para actualizarlo y anexe el comprobante de la cita, o actualice el domicilio en su comprobante de servicios."],
+  ["Comprobante de teléfono fijo", "El número debe coincidir con el registrado en su formato. Si no cuenta con teléfono local, registre el de un familiar, vecino o domicilio donde pueda recibir recados, y presente el recibo telefónico de ese número y su comprobante de domicilio."],
+];
+function gDocumentos(){
+  const chk=store.get("docs",[]);
+  page("documentos", `<p>Integre los siguientes documentos. Marque cada uno conforme lo tenga listo.</p>
+    <div class="tool"><h3>Lista de documentos</h3>
+      <div class="prog" aria-hidden="true"><i id="d_bar"></i></div><div class="progt" id="d_txt"></div>
+      ${DOCS.map(([t,d],i)=>`<div class="doc${chk.includes(i)?" on":""}"><label><input type="checkbox" data-i="${i}"${chk.includes(i)?" checked":""}>${i+1}. ${t}</label>${more(d,true)}</div>`).join("")}
+    </div>
+    <p class="reg" style="font-size:14px">Documentos completos, legibles y con no más de 30 días naturales de antigüedad.</p>
+    <h2>Ejemplo: carta de presentación</h2>
+    <p class="reg" style="font-size:14px">Modelo con datos entre corchetes. El texto exacto lo redacta su institución educativa; verifique que contenga los 6 elementos señalados.</p>
+    ${CARTA_MODELO}
+    <h2>¿Dónde consulto los requisitos y el formato?</h2>
+    <div class="card"><p class="b reg">Los Requisitos y el Formato de Solicitud vigentes se publican en la página de la Oficialía Mayor de la Fiscalía General de la República. También se le envían por correo en el paso 2.</p></div>
+    <a class="btn ghost small" href="${OM_URL}" target="_blank" rel="noopener">Consultar los documentos de la Oficialía Mayor <span>↗</span></a>
+    ${OM_CAR}`, "Siguiente: Cómo llenar el formato de solicitud");
+  const upd=()=>{
+    const on=[...document.querySelectorAll(".doc input")].filter(i=>i.checked).map(i=>+i.dataset.i);
+    store.set("docs",on);
+    document.getElementById("d_bar").style.width=(on.length/DOCS.length*100)+"%";
+    document.getElementById("d_txt").textContent= on.length===DOCS.length?"Los 8 documentos están listos.":`${on.length} de ${DOCS.length} documentos listos`;
+    document.querySelectorAll(".doc").forEach((d,i)=>d.classList.toggle("on",on.includes(i)));
+  };
+  document.querySelectorAll(".doc input").forEach(i=>i.onchange=upd); upd();
+}
+/* ---------- 11. Formato ---------- */
+function gFormato(){
+  const r=["Complételo a computadora con Adobe Acrobat Reader; es un PDF editable con listas desplegables.",
+    "Use la misma letra en todo el formato: mayúsculas y minúsculas, salvo el correo electrónico, que va en minúsculas. Cuide la gramática y la ortografía.",
+    "Fotografía reciente tamaño infantil (2.5 × 3 cm), con no más de 30 días: fondo blanco, de frente, sin sonreír, sin lentes y con la cabeza completa; a color o en blanco y negro, impresa en papel fotográfico o digital legible.",
+    "Domicilio: idéntico al de su credencial para votar, incluidas abreviaturas como C., CDA., AV. o PRIV. Omita solo el prefijo «COL» en el campo «Colonia».",
+    "Teléfono local obligatorio, sin excepción.",
+    "Contacto de emergencia: nombre, parentesco y teléfono.",
+    "Porcentaje de créditos con el signo %.",
+    "Horario disponible para cubrir 4 horas diarias.",
+    "Encargada o encargado de su institución: nombre completo y grado académico (Mtra., Mtro., Lic.)."];
+  page("formato", `<ol class="steps">${r.map((t,i)=>`<li><span class="n">${i+1}</span><span class="tx">${t}</span></li>`).join("")}</ol>
+    <h2>Ejemplo de formato llenado</h2>
+    <p class="reg" style="font-size:14px">Formato con datos ficticios. Los números en rojo señalan los campos que requieren mayor atención.</p>
+    ${carousel("Ejemplo de formato de solicitud",[
+      {img:"img/carrusel/formato1.webp",txt:`${N(1)} Fotografía tamaño infantil: fondo blanco, de frente, sin sonreír, sin lentes. ${N(2)} Nombre con acentos. ${N(3)} Domicilio idéntico al de su credencial para votar. ${N(4)} Teléfono local obligatorio.`},
+      {img:"img/carrusel/formato2.webp",txt:`${N(5)} Contacto de emergencia: nombre, parentesco y teléfono. ${N(6)} Porcentaje de créditos con el signo %. ${N(7)} Horario para cubrir 4 horas diarias.`},
+      {img:"img/carrusel/formato3.webp",txt:`${N(8)} Nombre completo y grado académico (Mtra., Mtro., Lic.) de la persona encargada en su institución.`},
+      {img:"img/carrusel/formato4.webp",txt:`${N(9)} Segunda hoja: no la llene ni la firme antes de su cita; escriba solo la fecha.`},
+    ],"Datos ficticios. Deslice para ver las 4 partes; toque una imagen para ampliarla.",{wide:true,label:""})}
+    <div class="box warn"><b class="h">Segunda hoja del formato</b>No la llene ni la firme antes de su cita. Escriba solo la fecha; el personal la completa durante su cita.</div>`, "Siguiente: Envío del expediente");
+}
+/* ---------- 12. Envío ---------- */
+const ORDEN=["Formato de solicitud","Carta de presentación","Constancia de estudios o historial académico","Hoja de vigencia de derechos y carnet de afiliación a la seguridad social","CURP","Identificación oficial (credencial para votar o pasaporte vigente)","Comprobantes de domicilio y de teléfono fijo"];
+function gEnvio(){
+  page("envio", `<div class="card"><p class="t">Escaneo</p><p class="b">Escanee todos los documentos: no se aceptan fotografías ni archivos de aplicaciones o escáneres de teléfono. Conserve el tamaño original y verifique que sean legibles.</p></div>
+    <div class="card"><p class="t">Un solo archivo PDF, en este orden</p><ol class="bullets" style="margin:6px 0 0">${ORDEN.map(o=>`<li>${o}</li>`).join("")}</ol></div>
+    <h2>Ejemplo de expediente integrado</h2>
+    <p class="reg" style="font-size:14px">Así se ve un expediente real de 15 páginas en un solo PDF, en el orden solicitado. El contenido está difuminado para proteger los datos personales.</p>
+    <div class="expd">${[[1,"Formato de solicitud",[1,2]],[2,"Carta de presentación",[3,4]],[3,"Constancia de estudios o historial académico",[5,6]],[4,"Hoja de vigencia de derechos y carnet",[7,8,9]],[5,"CURP",[10]],[6,"Identificación oficial",[11]],[7,"Comprobantes de domicilio y de teléfono fijo",[12,13,14,15]]].map(([n,t,ps])=>`<div class="eg"><div class="et">${N(n)} ${t}</div><div class="ep">${ps.map(p=>`<img src="img/expediente/p${String(p).padStart(2,"0")}.webp" alt="Página ${p} del expediente (difuminada)" loading="lazy">`).join("")}</div></div>`).join("")}</div>
+    <p class="cap" style="text-align:left">Páginas 1 a 15 en un solo archivo PDF, nombrado «apellido paterno, apellido materno y nombres». (Referente a un expediente enviado en noviembre de 2026.)</p>
+    <div class="tool"><h3>Asistente de envío</h3>
+      <p class="privacy">🔒 Sus datos no se envían ni se guardan: el texto se arma en su dispositivo.</p>
+      <label class="f">¿Dónde realizará el servicio?<select id="e_ent"><option value="cdmx">Ciudad de México</option><option value="est">Otra entidad federativa</option></select></label>
+      <label class="f">Trámite<select id="e_tr"><option>Servicio Social</option><option>Prácticas Profesionales</option><option>Homólogo</option></select></label>
+      <div class="grid2"><label class="f">Apellido paterno<input id="e_ap" autocomplete="off"></label><label class="f">Apellido materno<input id="e_am" autocomplete="off"></label></div>
+      <label class="f">Nombre(s)<input id="e_no" autocomplete="off"></label>
+      <div class="out" id="e_out"></div>
+      <a class="btn solid" id="e_mail" href="#">Abrir en mi aplicación de correo <span>↗</span></a>
+    </div>`, "Siguiente: Paso 4, validación y registro");
+  const v=k=>document.getElementById("e_"+k).value.trim();
+  function build(){
+    const to=v("ent")==="cdmx"?MAIL_CDMX:MAIL_EST, apn=[v("ap"),v("am"),v("no")].filter(Boolean).join(" ").toUpperCase();
+    const file=(apn||"APELLIDO PATERNO APELLIDO MATERNO NOMBRE(S)")+".pdf";
+    const subj=`Expediente digital – ${v("tr")} – ${apn||"[APELLIDO PATERNO APELLIDO MATERNO NOMBRE(S)]"}`;
+    const body=`Buen día:\n\nEn atención a su correo, envío mi expediente digital para continuar con mi registro en el Programa de Servicio Social, Prácticas Profesionales y Homólogos de las Unidades Administrativas de la Fiscalía General de la República.\n\nAdjunto un solo archivo PDF, «${file}», que contiene, en el orden solicitado:\n${ORDEN.map((o,i)=>`${i+1}. ${o}`).join("\n")}\n\nQuedo en espera de sus indicaciones.\n\nAtentamente,\n${[v("no"),v("ap"),v("am")].filter(Boolean).join(" ")||"[Nombre completo]"}`;
+    document.getElementById("e_out").innerHTML=`
+      <div class="row"><div class="k">Nombre del archivo <button class="copy" data-copy="e_fi">Copiar</button></div><div class="v" id="e_fi">${esc(file)}</div></div>
+      <div class="row"><div class="k">Para <button class="copy" data-copy="e_to">Copiar</button></div><div class="v" id="e_to">${to}</div></div>
+      <div class="row"><div class="k">Asunto <button class="copy" data-copy="e_su">Copiar</button></div><div class="v" id="e_su">${esc(subj)}</div></div>
+      <div class="row"><div class="k">Mensaje <button class="copy" data-copy="e_bo">Copiar</button></div><div class="v" id="e_bo">${esc(body)}</div></div>`;
+    document.querySelectorAll("#e_out [data-copy]").forEach(b=>b.onclick=()=>copyText(document.getElementById(b.dataset.copy).innerText,b));
+    document.getElementById("e_mail").href=`mailto:${to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  }
+  document.querySelectorAll(".tool input,.tool select").forEach(i=>i.addEventListener("input",build)); build();
+}
+/* ---------- 13. Paso 4 ---------- */
+function gPaso4(){
+  page("paso4", `<p>Su expediente digital se revisa. Si es validado, recibe por correo uno o más enlaces a formularios de registro.</p>
+    <div class="box warn"><b class="h">Registro único</b>Llene cada formulario una sola vez: se le asigna un número de identificación y un registro duplicado se cancela. Confirme por correo que completó su registro.</div>
+    <p>En ese mismo correo se le informa la fecha, la hora y el lugar de su cita de recepción de documentos y entrevista.</p>
+    <h2>Así se ve el correo de validación</h2>
+    <div class="mail"><span class="tag">Ejemplo con datos sustituidos · el texto puede variar</span><div class="mh"><b>De:</b> Servicio Social &lt;serviciosocial@fgr.org.mx&gt;</div><div class="mb"><p>[Nombre] buenas tardes;</p><p>[…] su documentación ha sido validada […], por lo que se le solicita complete la información en los enlaces que se anexan:</p><p>[Enlace al formulario 1] · CONTRASEÑA: [contraseña]<br>[Enlace al formulario 2]</p><p><b>Nota importante:</b> derivado de que se le asigna número de identificación, solo deberá realizar una vez su registro; al duplicarse se cancela el registro. Se solicita confirme por este medio su registro en el formulario.</p><p>[…] su cita para recepción de documentos y entrevista queda programada para el día [fecha] a las [hora] horas, en las oficinas de la Administración Especial del Programa de Servicio Social y Prácticas Profesionales, ubicadas en Avenida Insurgentes No. 16, Colonia Juárez […].</p></div></div>
+    <div class="box note">Los enlaces y la contraseña son personales: no los comparta.</div>`, "Siguiente: Paso 5, cita y entrevista");
+}
+/* ---------- 14. Paso 5 ---------- */
+function gPaso5(){
+  const llevar=["Documentación completa en original dentro de un fólder tamaño carta color rosa claro.","Copias de todos los documentos, salvo la carta de presentación, que va en original. Los originales y las copias se presentan para su cotejo.","USB con los documentos digitalizados y el archivo editable del formato de solicitud.","Identificación oficial.","Bolígrafo de tinta azul."];
+  page("paso5", `<div class="card"><p class="t">Lugar</p><p class="b">Oficinas de la Administración Especial del Programa de Servicio Social y Prácticas Profesionales: ${DOM_ATENCION}.</p><p class="b reg" style="margin-top:6px">Transporte cercano: ${TRANSPORTE} En Google Maps aparece como «Comunicación Social de la FGR».</p></div>
+    <h2>Cómo identificar el inmueble</h2>
+    ${carousel("Cómo identificar el inmueble",[
+      {img:"img/guia/fachada.webp",txt:"Edificio de Av. Insurgentes Centro 16, visto desde la avenida. En Google Maps aparece como «Comunicación Social de la FGR»."},
+      {img:"img/guia/entrada.webp",txt:"Acceso con el número 16 en la fachada. Al llegar, regístrese con el código QR de Servicio Social ubicado en la entrada."},
+    ],"Imágenes: Google Street View. (Referente a la captura de imágenes de julio de 2026.)",{wide:true,label:"Foto"})}
+    <a href="${MAP_ATENCION}" target="_blank" rel="noopener" class="card" style="display:block;padding:0;overflow:hidden;text-decoration:none"><img src="img/guia/mapa.webp" alt="Mapa: Av. Insurgentes Centro 16, entre Paseo de la Reforma y Hamburgo, cerca de Plaza Reforma 222" loading="lazy"><p class="b reg" style="padding:9px 13px;font-size:13.5px;color:var(--ink)">Ubicación entre Paseo de la Reforma y la calle Hamburgo, junto a Plaza Reforma 222. Toque el mapa para abrirlo en Google Maps. Datos del mapa ©2026 Google, INEGI.</p></a>
+    <h2>Qué llevar a su cita</h2>
+    <ol class="steps">${llevar.map((t,i)=>`<li><span class="n">${i+1}</span><span class="tx">${t}</span></li>`).join("")}</ol>
+    <div class="card"><p class="t">Al llegar</p><p class="b">Regístrese con el código QR de Servicio Social ubicado en la entrada y llame a las extensiones 505303 o 501487 para informar su llegada.</p></div>
+    <div class="box warn"><b class="h">Restricciones</b>No se permite el acceso con aparatos electrónicos (laptop, tableta) y el uso del teléfono celular está restringido dentro de las instalaciones.</div>
+    <div class="box note">Los trámites y citas del programa se realizan exclusivamente en el domicilio de atención.</div>`, "Siguiente: Durante la prestación del servicio");
+}
+/* ---------- 15. Durante ---------- */
+function gDurante(){
+  const c=[["Horario","Únicamente 4 horas continuas, de lunes a viernes, en un horario de 9:00 a 20:00 horas."],
+    ["Actividades",`Las de su carrera, conforme al Catálogo 2027, más apoyo administrativo: organización de documentos, fotocopiado, escaneo e integración de expedientes.<a class="btn ghost small" href="#/catalogo/buscar">Consultar las actividades de su carrera <span>→</span></a>`],
+    ["Apoyo económico","$1,800.00 M.N. mensuales, por un periodo máximo de 6 meses, previa autorización presupuestal."],
+    ["Duración","Servicio social: mínimo 6 meses y máximo 2 años. Prácticas profesionales y homólogos: conforme a su institución educativa."],
+    ["Horas a cubrir","Las indica su carta de presentación, conforme a lo que establece su institución educativa."],
+    ["Seguimiento","Al ingresar al programa, se le informa en un curso taller la forma en que se da seguimiento a su servicio."],
+    ["Conclusión","Al cubrir sus horas, la Fiscalía General de la República dirige el oficio de término a la persona encargada de su institución educativa."]];
+  page("durante", c.map(([t,b])=>`<div class="card"><p class="t">${t}</p><div class="b">${b}</div></div>`).join(""), "Siguiente: Preguntas frecuentes");
+}
+/* ---------- 16. Preguntas frecuentes ---------- */
+const FAQ=[
+  ["¿Recibo algún apoyo económico?","Sí: $1,800.00 M.N. mensuales, por un periodo máximo de 6 meses, sujeto a autorización presupuestal.","durante","apoyo economico dinero pago beca sueldo cuanto pagan"],
+  ["¿Cuál es el horario?","4 horas continuas por día, de lunes a viernes, entre las 9:00 y las 20:00 horas.","durante","horario horas turno dias"],
+  ["¿Cuánto dura el servicio?","Servicio social: mínimo 6 meses y máximo 2 años. Prácticas profesionales y homólogos: conforme a su institución educativa. Las horas a cubrir las indica su carta de presentación.","durante","duracion meses tiempo cuanto dura horas totales"],
+  ["¿Qué promedio necesito?","Promedio general mínimo de 8.0.","requisitos","promedio calificacion"],
+  ["¿Qué porcentaje de créditos necesito?","Servicio social: mínimo 70% de créditos cubiertos al momento de la emisión de la carta de presentación. Prácticas profesionales y homólogos: el porcentaje lo establece su institución educativa.","requisitos","creditos porcentaje avance"],
+  ["¿Puedo hacer prácticas profesionales para adquirir experiencia?","No. Las prácticas profesionales deben ser un requisito de titulación. No se admiten para adquirir experiencia ni se asignan asesores.","requisitos","practicas experiencia asesor titulacion"],
+  ["¿Mi institución debe estar en la ANUIES?","Su institución educativa debe estar incorporada a la ANUIES o contar con Convenio de Vinculación vigente con la Unidad Especializada de Recursos Humanos de la FGR.","requisitos","anuies escuela universidad convenio institucion incorporada"],
+  ["¿Cómo sé si cumplo con los requisitos?","Responda las cuatro preguntas del verificador.","verificador","cumplo apto requisitos verificar puedo"],
+  ["¿Cómo inicio mi solicitud?","Envíe por correo electrónico su currículum vitae con fotografía y los 12 datos que se solicitan.","paso1","iniciar empezar solicitud postular registrarme"],
+  ["¿A qué correo envío mi solicitud?",`Ciudad de México: ${MAIL_CDMX}. Otras entidades federativas: ${MAIL_EST}.`,"paso1","correo email direccion enviar donde"],
+  ["¿Qué datos debo enviar en mi primer correo?","Nombre completo; licenciatura, ingeniería o carrera técnica; institución educativa; porcentaje de créditos; promedio general; trámite; horas solicitadas; teléfono local; teléfono celular; edad; CURP y correo electrónico.","correo","datos primer correo curriculum cv"],
+  ["¿Qué documentos necesito?","Formato de solicitud con fotografía, carta de presentación, constancia de estudios o historial académico, hoja de vigencia de derechos, CURP, identificación oficial, comprobante de domicilio y comprobante de teléfono fijo.","documentos","documentos papeles expediente necesito"],
+  ["¿Cómo debe ser mi carta de presentación?","Original, en papel membretado, con sello y firma autógrafa de quien la emite; dirigida al Lic. Sergio Enrique Lara Gortarez o a Omar Bonilla Quiroz, con el porcentaje de créditos y las horas a cubrir. Las cartas firmadas por ausencia (P.A.) no se admiten.","documentos","carta presentacion firma sello digital qr membretado dirigida"],
+  ["¿Dónde descargo los requisitos y el formato de solicitud?","En la página de la Oficialía Mayor de la FGR, en «Documentos OM». También se le envían por correo cuando se revisa su perfil.","documentos","descargar formato solicitud requisitos pdf pagina"],
+  ["¿Cómo lleno el formato de solicitud?","A computadora, con Adobe Acrobat Reader. No llene ni firme la segunda hoja antes de su cita; escriba solo la fecha.","formato","llenar formato solicitud firma segunda hoja"],
+  ["¿Puedo enviar fotografías de mis documentos?","No. Escanee todos los documentos; no se aceptan fotografías ni archivos de aplicaciones o escáneres de teléfono.","envio","foto fotografia celular escanear app escaner"],
+  ["¿Qué antigüedad pueden tener mis documentos?","No más de 30 días naturales.","documentos","antiguedad dias vigencia fecha documentos"],
+  ["¿Qué hago si no tengo seguridad social?","Se acepta la hoja de vigencia de derechos del IMSS, ISSSTE, ISSEMYM o ISSFAM, o una póliza de gastos médicos mayores. Si no cuenta con ninguno, realice el trámite para su atención médica gratuita en las instancias establecidas por las entidades federativas y el Gobierno Federal, por ejemplo, el IMSS-Bienestar.","documentos","imss issste issemym issfam seguro social vigencia derechos bienestar gastos medicos poliza"],
+  ["¿Qué hago si no tengo teléfono fijo?","Registre el de un familiar, vecino o domicilio donde pueda recibir recados, y presente el recibo telefónico de ese número y su comprobante de domicilio.","documentos","telefono fijo local recibo"],
+  ["¿Cómo envío mi expediente?","En un solo archivo PDF nombrado «apellido paterno, apellido materno y nombres», con los documentos en el orden indicado, al correo que corresponde a su entidad.","envio","enviar expediente pdf nombre archivo orden"],
+  ["¿Qué pasa si las plazas de mi carrera están cubiertas?","Es posible que, de acuerdo con su perfil, se le proponga una vacante en otra área. Si le interesa, debe informarlo por el mismo medio.","paso2","plazas cubiertas vacante otra area lleno"],
+  ["¿Recibir un correo significa que fui aceptada o aceptado?","No. Los correos son informativos y sirven para revisar que cubre los requisitos para ser considerada o considerado como aspirante.","postulacion","aceptado aceptada seleccionado correo significa"],
+  ["¿Qué hago con los formularios de registro?","Llene cada formulario una sola vez: un registro duplicado se cancela. Confirme por correo que completó su registro.","paso4","formulario registro google duplicado"],
+  ["¿Dónde es la cita y qué debo llevar?",`En ${DOM_ATENCION}. Lleve sus documentos originales en fólder tamaño carta color rosa claro, copias, USB, identificación oficial y bolígrafo de tinta azul.`,"paso5","cita entrevista donde llevar folder usb direccion"],
+  ["¿Puedo entrar con celular o laptop?","No se permite el acceso con aparatos electrónicos (laptop, tableta) y el uso del teléfono celular está restringido dentro de las instalaciones.","paso5","celular laptop tableta electronico entrar"],
+  ["¿Qué actividades realizaré?","Las de su carrera, conforme al Catálogo 2027, más apoyo administrativo. Consulte las actividades de su carrera en el catálogo.","durante","actividades que hare funciones trabajo carrera catalogo"],
+  ["¿Cuándo abre y cierra el programa?",`Las fechas de apertura y cierre de cada periodo las informa la Administración Especializada de Vinculación y Servicio Social. Consúltelas al ${TEL_PROG}, de lunes a viernes, de 9:00 a 18:00 horas.`,"informes","fechas cierre convocatoria periodo cuando abre"],
+  ["¿Cómo concluye mi servicio?","Al cubrir sus horas, la Fiscalía General de la República dirige el oficio de término a la persona encargada de su institución educativa.","durante","concluir terminar liberacion oficio termino carta"],
+  ["¿Cuál es el teléfono y el horario de atención?",`${TEL_PROG}. Lunes a viernes, de 9:00 a 18:00 horas.`,"informes","telefono extension horario atencion contacto informes"],
+];
+const STOP=new Set("de la el los las un una y o a en mi me que se si por para con es como cual donde cuando debo puedo tengo hago hay del al su sus".split(" "));
+function faqSearch(q){
+  const terms=norm(q).split(/[^a-z0-9%]+/).filter(t=>t.length>1&&!STOP.has(t));
+  if(!terms.length) return [];
+  return FAQ.map((f,i)=>{const hay=norm(f[0]+" "+f[3]+" "+f[1]);let s=0;terms.forEach(t=>{if(norm(f[0]).includes(t))s+=3;else if(norm(f[3]).includes(t))s+=2;else if(hay.includes(t))s+=1;});return {i,s}})
+    .filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.i);
+}
+function faqCard(i){const f=FAQ[i];return `<div class="faq"><div class="fq">${f[0]}</div><div class="fa">${f[1]}</div><a class="fl" href="#/guia/${f[2]}">Ver: ${GUIDE[GIDX[f[2]]].t} →</a></div>`}
+function gPreguntas(){
+  page("preguntas", `<p>Escriba su duda con sus propias palabras. El asistente busca la respuesta en la información oficial del programa.</p>
+    <div class="tool"><h3>Asistente de preguntas</h3>
+      <div class="search">${ICON_S}<input id="fq" type="search" placeholder="Ej.: ¿cuánto dura?, ¿puedo enviar fotos?" aria-label="Escriba su pregunta" autocomplete="off"><button class="clear" id="fclr" aria-label="Borrar" hidden>×</button></div>
+      <div id="fout" aria-live="polite"></div>
+    </div>
+    <h2>Preguntas más consultadas</h2><div class="chips">${[0,1,11,14,19,20].map(i=>`<button class="chip" data-f="${i}">${FAQ[i][0]}</button>`).join("")}</div>
+    <h2>Todas las preguntas (${FAQ.length})</h2>${FAQ.map((f,i)=>`<div class="faq"><div class="fq">${f[0]}</div>${more(f[1]+` <a href="#/guia/${f[2]}">Ver: ${GUIDE[GIDX[f[2]]].t} →</a>`,true)}</div>`).join("")}`, "Siguiente: Informes y domicilios");
+  const inp=document.getElementById("fq"), out=document.getElementById("fout"), clr=document.getElementById("fclr");
+  const run=()=>{const v=inp.value;clr.hidden=!v;if(!v.trim()){out.innerHTML="";return}
+    const r=faqSearch(v);
+    out.innerHTML=r.length?r.map(faqCard).join(""):`<div class="faq"><div class="fa">No encontramos una respuesta para «${esc(v)}». Pruebe con otras palabras o comuníquese al ${TEL_PROG}, de lunes a viernes, de 9:00 a 18:00 horas.</div><a class="fl" href="#/guia/informes">Ver: Informes y domicilios →</a></div>`;};
+  inp.addEventListener("input",run); clr.onclick=()=>{inp.value="";run();inp.focus()};
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{out.innerHTML=faqCard(+b.dataset.f);inp.value="";clr.hidden=true});
+}
+/* ---------- 17. Informes ---------- */
+function gInformes(){
+  page("informes", `<div class="card"><p class="t">Teléfono del programa</p><p class="b"><a href="tel:+525553460000">55 5346 0000</a>, Ext. 501487 o 505303</p></div>
+    <div class="card"><p class="t">Correo electrónico</p><p class="b">Ciudad de México: <a href="mailto:${MAIL_CDMX}">${MAIL_CDMX}</a><br>Otras entidades federativas: <a href="mailto:${MAIL_EST}">${MAIL_EST}</a></p></div>
+    <div class="card"><p class="t">Horario de atención</p><p class="b">Lunes a viernes, de 9:00 a 18:00 horas.</p></div>
+    <div class="card"><p class="t">Domicilio de atención (trámites y citas)</p><p class="b">${DOM_ATENCION}.</p><p class="b reg" style="margin-top:6px">Transporte cercano: ${TRANSPORTE}</p>
+      <p class="b reg" style="margin-top:6px;font-size:13.5px">Fiscalía General de la República · Oficialía Mayor · Unidad Especializada de Recursos Humanos · Unidad de Prestaciones y Servicios · Administración Especializada de Vinculación y Servicio Social · Administración Especial del Programa de Servicio Social y Prácticas Profesionales.</p>
+      <a class="btn ghost small" href="${MAP_ATENCION}" target="_blank" rel="noopener">Ver en el mapa <span>↗</span></a></div>
+    <div class="card"><p class="t">Domicilio oficial</p><p class="b">${DOM_OFICIAL}. Tel. (55) 5346-0000 Ext. 505328 · <a href="https://www.fgr.org.mx" target="_blank" rel="noopener">fgr.org.mx</a></p>
+      <a class="btn ghost small" href="${MAP_OFICIAL}" target="_blank" rel="noopener">Ver en el mapa <span>↗</span></a></div>
+    <div class="box note">Los trámites y citas del programa se realizan exclusivamente en el domicilio de atención.</div>
+    <a class="btn ghost small" href="${OM_URL}" target="_blank" rel="noopener">Requisitos y formato de solicitud vigentes (Oficialía Mayor) <span>↗</span></a>
+    <h2>Referencias de esta guía</h2>
+    <ul class="bullets" style="font-size:13.5px">
+      <li style="font-size:13.5px;font-weight:500">Requisitos para Servicio Social y/o Prácticas Profesionales y Formato de Solicitud, publicados por la Oficialía Mayor de la FGR (consultados en diciembre de 2026).</li>
+      <li style="font-size:13.5px;font-weight:500">Correos de la Administración Especializada de Vinculación y Servicio Social (noviembre de 2026).</li>
+      <li style="font-size:13.5px;font-weight:500">Catálogo de Carreras, Programas y Actividades 2027.</li>
+    </ul>
+    <p class="reg" style="font-size:13px">Si algún dato cambia, prevalece lo que indiquen los documentos vigentes publicados por la Oficialía Mayor y los correos de la Administración.</p>`, "Finalizar");
+}
+/* ---------- 18. Cierre ---------- */
+function gCierre(){
+  $v.innerHTML=`<div class="fade" style="display:flex;flex-direction:column;flex:1">${head()}
+    <div class="g" style="display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:52vh">
+      <h1 style="font-size:clamp(26px,7vw,34px);line-height:1.25">Le invitamos a formar parte del Programa de Servicio Social y Prácticas Profesionales de la Fiscalía General de la República.</h1></div>
+    <div class="navrow"><a class="btn solid" href="#/catalogo">Consultar el catálogo de carreras <span>→</span></a><a class="btn ghost" href="#/guia">Volver al inicio <span>→</span></a>
+    <p class="pgn">Página ${GUIDE.length} de ${GUIDE.length} · <a href="#/guia/contenido">Contenido</a></p></div></div>`;
+}
+const GVIEWS={inicio:gInicio,contenido:gContenido,beneficios:gBeneficios,requisitos:gRequisitos,verificador:gVerificador,postulacion:gPostulacion,paso1:gPaso1,correo:gCorreo,paso2:gPaso2,documentos:gDocumentos,formato:gFormato,envio:gEnvio,paso4:gPaso4,paso5:gPaso5,durante:gDurante,preguntas:gPreguntas,informes:gInformes,cierre:gCierre};
+
+/* =====================================================================
+   CATÁLOGO DE CARRERAS
+   ===================================================================== */
+const AREAS = [
+  {id:"for", name:"Forense y ciencias",           desc:"Apoyo en laboratorio, análisis de muestras, criminología e identificación humana.", box:[80,514,527,782]},
+  {id:"jur", name:"Jurídica y social",            desc:"Apoyo en investigación, atención a víctimas, prevención del delito y ciencias sociales.", box:[552,514,999,782]},
+  {id:"tec", name:"Tecnología",                   desc:"Apoyo en desarrollo de software, redes, bases de datos, telecomunicaciones y ciberseguridad.", box:[80,807,527,1115]},
+  {id:"com", name:"Comunicación y diseño",        desc:"Apoyo en campañas institucionales, contenido digital, diseño gráfico y traducción.", box:[552,807,999,1115]},
+  {id:"sal", name:"Salud y Unidad Canina",        desc:"Apoyo en odontología, nutrición, enfermería y cuidado de los perros detectores.", box:[80,1140,527,1486]},
+  {id:"adm", name:"Administración e ingenierías", desc:"Apoyo en finanzas, administración, archivo, proyectos, mantenimiento, obra y aeronáutica.", box:[552,1140,999,1486]},
+];
+const AREA = Object.fromEntries(AREAS.map(a=>[a.id,a]));
+const LV = {S:"Nivel superior", M:"Nivel medio superior"};
+const pageOf={}; Object.entries(PAGES).forEach(([p,[lv,n]])=>pageOf[lv+"|"+n]=+p);
+const ENTRIES=[];
+DATA.groups.forEach((g,gi)=>{g.id=gi;g.nacts=g.acts.map(norm);g.entries=g.names.map(n=>{const e={name:n,g,id:(g.lv==="S"?"s-":"m-")+slug(n),n:norm(n),page:pageOf[g.lv+"|"+n]};ENTRIES.push(e);return e;});});
+const BY_ID=Object.fromEntries(ENTRIES.map(e=>[e.id,e]));
+const coll=new Intl.Collator("es",{sensitivity:"base"});
+ENTRIES.sort((a,b)=>coll.compare(a.name,b.name));
+const lvBadge=lv=>`<span class="lv ${lv}">${lv==="S"?"Superior":"Medio superior"}</span>`;
+const CHOME=h=>hot("#/catalogo",[0,0,430,200],h,"Inicio del catálogo","home");
+function hl(text,terms){if(!terms.length)return esc(text);const nt=norm(text),m=new Array(text.length).fill(false);terms.forEach(t=>{let i=0;while((i=nt.indexOf(t,i))>-1){for(let k=i;k<i+t.length;k++)m[k]=true;i+=t.length}});let o="",op=false;for(let i=0;i<text.length;i++){if(m[i]&&!op){o+="<mark>";op=true}if(!m[i]&&op){o+="</mark>";op=false}o+=esc(text[i]);}return o+(op?"</mark>":"")}
+function csearch(q,lv){const terms=norm(q).split(/\s+/).filter(Boolean);if(!terms.length)return{terms,names:[],acts:[]};const ok=g=>lv==="T"||g.lv===lv;
+  const names=ENTRIES.filter(e=>ok(e.g)&&terms.every(t=>e.n.includes(t))).sort((a,b)=>(a.n.startsWith(terms[0])?0:1)-(b.n.startsWith(terms[0])?0:1)||coll.compare(a.name,b.name));
+  const seen=new Set(names.map(e=>e.g.id)),acts=[];DATA.groups.forEach(g=>{if(seen.has(g.id)||!ok(g))return;const hits=g.acts.filter((a,i)=>terms.every(t=>g.nacts[i].includes(t)));if(hits.length)acts.push({g,hits});});
+  acts.sort((a,b)=>b.hits.length-a.hits.length||coll.compare(a.g.names[0],b.g.names[0]));return{terms,names,acts};}
+const listItem=(e,showLv)=>`<li><a href="#/catalogo/carrera/${e.id}"><span>${esc(e.name)}</span><span class="r">${showLv?lvBadge(e.g.lv):""}→</span></a></li>`;
+
+function cHome(){const H=1768;$v.innerHTML=`<div class="fade">${shot("img/portada.webp",H,"Catálogo de carreras, programas y actividades. Busque su carrera por nombre, explore por área o consulte el listado completo.",
+  hot("#/catalogo/buscar",[80,1240,1000,1340],H,"Buscar por nombre")+hot("#/catalogo/areas",[80,1382,1000,1482],H,"Explorar por área")+hot("#/catalogo/listado",[80,1524,1000,1620],H,"Ver listado completo (A–Z)"))}
+  <div class="navrow" style="padding-top:14px"><a class="btn ghost small" href="#/guia">Guía del programa: requisitos y procedimiento <span>→</span></a></div></div>`;}
+let searchLv="T";
+function cBuscar(params){
+  const q=params.get("q")||"";
+  $v.innerHTML=`<div class="fade" style="display:flex;flex-direction:column;flex:1">${shot("img/buscar.webp",640,"Buscar por nombre. Escriba el nombre de su carrera. Si no conoce el nombre exacto, escriba una actividad que le interese.",CHOME(640))}
+    <div class="zone"><div class="search">${ICON_S}<input id="q" type="search" placeholder="Ej. Derecho, laboratorio, redes…" aria-label="Buscar carrera o actividad" autocomplete="off"><button class="clear" id="clr" aria-label="Borrar" hidden>×</button></div>
+    <div class="chips" role="group" aria-label="Nivel"><button class="chip" data-lv="T">Todos</button><button class="chip" data-lv="S">Superior</button><button class="chip" data-lv="M">Medio superior</button></div>
+    <div id="out" aria-live="polite"></div></div></div>`;
+  const inp=document.getElementById("q"),out=document.getElementById("out"),clr=document.getElementById("clr"),chips=[...document.querySelectorAll(".chip[data-lv]")];
+  const sync=()=>chips.forEach(c=>c.classList.toggle("on",c.dataset.lv===searchLv));inp.value=q;sync();
+  function render(){const v=inp.value;clr.hidden=!v;history.replaceState(null,"","#/catalogo/buscar"+(v?"?q="+encodeURIComponent(v):""));
+    if(!v.trim()){const sug=["Derecho","Psicología","Criminología","Contaduría","Informática","Enfermería","laboratorio","redes","víctimas","diseño"];
+      out.innerHTML=`<p class="hint">Los resultados aparecen mientras escribe. Cada resultado abre la ficha de la carrera.</p><div class="chips" style="justify-content:center">${sug.map(s=>`<button class="chip" data-s="${s}">${s}</button>`).join("")}</div>`;
+      out.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{inp.value=b.dataset.s;render();inp.focus()});return;}
+    const r=csearch(v,searchLv),total=r.names.length+r.acts.length;
+    if(!total){out.innerHTML=`<div class="empty">No encontramos “${esc(v)}”.<br>Pruebe con otra palabra o <a href="#/catalogo/listado">consulte el listado completo</a>.</div>`;return;}
+    let h=`<p class="count">${r.names.length} por nombre · ${r.acts.length} por actividad</p>`;
+    if(r.names.length)h+=`<p class="sec-t">Carreras</p>`+r.names.map(e=>`<a class="res" href="#/catalogo/carrera/${e.id}"><div class="nm"><span>${hl(e.name,r.terms)}</span><span class="ar">→</span></div><div class="meta">${lvBadge(e.g.lv)} · ${AREA[e.g.a].name}</div></a>`).join("");
+    if(r.acts.length)h+=`<p class="sec-t">Carreras con esa actividad</p>`+r.acts.map(({g,hits})=>`<a class="res" href="#/catalogo/carrera/${g.entries[0].id}"><div class="nm"><span>${esc(g.names.join(" · "))}</span><span class="ar">→</span></div><div class="meta">${lvBadge(g.lv)} · ${AREA[g.a].name}</div><div class="snip">${hl(hits[0],r.terms)}${hits.length>1?` <span class="meta">(+${hits.length-1})</span>`:""}</div></a>`).join("");
+    out.innerHTML=h;}
+  inp.addEventListener("input",render);clr.onclick=()=>{inp.value="";render();inp.focus()};chips.forEach(c=>c.onclick=()=>{searchLv=c.dataset.lv;sync();render()});
+  render();inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);
+}
+function cAreas(){const H=1768;$v.innerHTML=`<div class="fade">${shot("img/areas.webp",H,"Explorar por área: "+AREAS.map(a=>a.name).join(", "),CHOME(H)+AREAS.map(a=>hot("#/catalogo/area/"+a.id,a.box,H,a.name)).join(""))}</div>`;}
+function cArea(id){const a=AREA[id];if(!a)return cAreas();
+  const sec=lv=>{const es=ENTRIES.filter(e=>e.g.a===id&&e.g.lv===lv);return es.length?`<p class="lst-h">${LV[lv]}</p><ul class="lst">${es.map(e=>listItem(e,false)).join("")}</ul>`:""};
+  $v.innerHTML=`<div class="fade" style="display:flex;flex-direction:column;flex:1">${shot("img/encabezado.webp",260,"Fiscalía General de la República",CHOME(260))}
+    <div class="area-h"><a class="back" href="#/catalogo/areas">← Explorar por área</a><h1>${a.name}</h1><p>${a.desc}</p></div><div class="zone">${sec("S")}${sec("M")}</div></div>`;}
+let listLv="T";
+function cListado(){
+  $v.innerHTML=`<div class="fade" style="display:flex;flex-direction:column;flex:1">${shot("img/listado.webp",640,"Listado completo. Todas las carreras del catálogo, en orden alfabético.",CHOME(640))}
+    <div class="zone"><div class="chips" role="group" aria-label="Nivel" style="margin-top:0"><button class="chip" data-lv="T">Todos</button><button class="chip" data-lv="S">Superior</button><button class="chip" data-lv="M">Medio superior</button></div><div id="lout"></div></div></div>`;
+  const chips=[...document.querySelectorAll(".chip[data-lv]")];
+  function render(){chips.forEach(c=>c.classList.toggle("on",c.dataset.lv===listLv));const es=ENTRIES.filter(e=>listLv==="T"||e.g.lv===listLv),G={};es.forEach(e=>{const L=norm(e.name[0]).toUpperCase();(G[L]=G[L]||[]).push(e)});
+    document.getElementById("lout").innerHTML=`<p class="count">${es.length} nombres de carrera</p><div class="letters">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L=>G[L]?`<a href="#" data-j="${L}">${L}</a>`:`<span>${L}</span>`).join("")}</div><div class="az">${Object.keys(G).map(L=>`<h3 id="L-${L}">${L}</h3><ul class="lst">${G[L].map(e=>listItem(e,listLv==="T")).join("")}</ul>`).join("")}</div>`;
+    document.querySelectorAll("[data-j]").forEach(a=>a.onclick=ev=>{ev.preventDefault();document.getElementById("L-"+a.dataset.j).scrollIntoView({behavior:"smooth"})});}
+  chips.forEach(c=>c.onclick=()=>{listLv=c.dataset.lv;render()});render();
+}
+function cCarrera(id){const e=BY_ID[id];if(!e)return cListado();const g=e.g,others=g.entries.filter(x=>x!==e),H2=465;
+  $v.innerHTML=`<div class="fade">${shot(`img/carreras/${String(e.page).padStart(3,"0")}.webp`,1768,`${e.name} · ${LV[g.lv]}. Actividades: ${g.acts.join(" ")}`,CHOME(1768))}
+    ${others.length?`<p class="also">También aplica para: ${others.map(o=>`<a href="#/catalogo/carrera/${o.id}">${esc(o.name)}</a>`).join(", ")}</p>`:""}
+    ${shot("img/interes.webp",H2,"¿Estas actividades son de su interés? Consulte los beneficios, los requisitos y el procedimiento completo para incorporarse al programa.",
+      `<a class="hot" href="#/guia/beneficios" aria-label="Conocer el procedimiento" style="left:${115/10.8}%;top:${223/H2*100}%;width:${850/10.8}%;height:${102/H2*100}%"></a><a class="hot" href="#" id="volver" aria-label="Volver" style="left:${80/10.8}%;top:${350/H2*100}%;width:${920/10.8}%;height:${95/H2*100}%"></a>`)}</div>`;
+  document.getElementById("volver").onclick=ev=>{ev.preventDefault();if(inApp>1)history.back();else location.hash="#/catalogo/buscar";};
+}
+
+/* ===== Navegación ===== */
+let inApp=0;
+const START = "guia";   // página inicial de este archivo: "guia" o "catalogo"
+function route(){
+  if(!location.hash && START==="catalogo"){ inApp++; window.scrollTo(0,0); return cHome(); }
+  const h=location.hash.replace(/^#/,"")||"/";
+  inApp++;
+  const [path,qs]=h.split("?"),p=path.split("/").filter(Boolean),params=new URLSearchParams(qs||"");
+  window.scrollTo(0,0);
+  if(p[0]==="catalogo"){
+    switch(p[1]){case"buscar":return cBuscar(params);case"areas":return cAreas();case"area":return cArea(p[2]);case"listado":return cListado();case"carrera":return cCarrera(p[2]);default:return cHome();}
+  }
+  const v=GVIEWS[p[1]]||gInicio; v();
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
